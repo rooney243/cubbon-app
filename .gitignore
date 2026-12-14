@@ -1,0 +1,35 @@
+node_modules/
+.next/
+dist/
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+
+# Build
+dist/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+
+# AI tools
+.agents/
+.claude/
+.windsurf/
+
+# Prisma backup
+backend/prisma/schema.backup.prisma
