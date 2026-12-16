@@ -1,23 +1,28 @@
 import "dotenv/config";
-
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { admin } from "better-auth/plugins";
+import nodemailer from "nodemailer";
 import { prisma } from "./prisma.js";
-import { resend } from "./resend.js";
+
+// إعداد مرسل البريد عبر Gmail
+const transporter = nodemailer.createTransport({
+  service: "gmail",
+  auth: {
+    user: process.env.GMAIL_USER, // بريدك في Gmail
+    pass: process.env.GMAIL_APP_PASSWORD, // الرمز المكون من 16 حرفاً
+  },
+});
 
 export const auth = betterAuth({
-  // Basic Configuration
   baseURL: process.env.BETTER_AUTH_URL,
   secret: process.env.BETTER_AUTH_SECRET,
 
-  // Allowed Origins (تمت إزالة الشرطة المائلة / من النهاية)
   trustedOrigins: [
     "http://localhost:3000",
     "https://cubbon-app.netlify.app",
   ],
 
-  // ضروري جداً لعمل الكوكيز بين Netlify و Render
   advanced: {
     defaultCookieAttributes: {
       sameSite: "none",
@@ -25,12 +30,10 @@ export const auth = betterAuth({
     },
   },
 
-  // Database
   database: prismaAdapter(prisma, {
     provider: "postgresql",
   }),
 
-  // Email & Password Authentication
   emailAndPassword: {
     enabled: true,
     requireEmailVerification: true,
@@ -38,18 +41,16 @@ export const auth = betterAuth({
 
   plugins: [admin()],
 
-  // Email Verification
   emailVerification: {
     sendOnSignUp: true,
     autoSignInAfterVerification: true,
 
     sendVerificationEmail: async ({ user, url }) => {
-      await resend.emails
-        .send({
-          from: process.env.RESEND_FROM_EMAIL,
+      try {
+        await transporter.sendMail({
+          from: `"Cubbon App" <${process.env.GMAIL_USER}>`,
           to: user.email,
           subject: "Verify your email address",
-
           html: `
             <div>
               <h2>Welcome!</h2>
@@ -57,17 +58,11 @@ export const auth = betterAuth({
               <a href="${url}">Verify Email</a>
             </div>
           `,
-
           text: `Verify your email address: ${url}`,
-        })
-        .then(({ error }) => {
-          if (error) {
-            console.error("Resend Error:", error);
-          }
-        })
-        .catch((error) => {
-          console.error("Email Error:", error);
         });
+      } catch (error) {
+        console.error("Nodemailer Error:", error);
+      }
     },
   },
 });
