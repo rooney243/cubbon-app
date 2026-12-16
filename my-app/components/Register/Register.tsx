@@ -56,7 +56,7 @@ const { error } = await authClient.signUp.email({
 name: data.name,
 email: data.email,
 password: data.password,
-  callbackURL: "http://localhost:3000/dashboard",
+  callbackURL: "/dashboard",
 })
 
 if (error) {
