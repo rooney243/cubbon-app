@@ -5,6 +5,14 @@ const nextConfig: NextConfig = {
    typescript: {
     ignoreBuildErrors: true, // هذا السطر يخبره: لا توقف الرفع بسبب أخطاء الأنواع البسيطة
   },
+    async rewrites() {
+    return [
+      {
+        source: "/api/:path*",
+        destination: "https://cubbon-app.onrender.com/api/:path*",
+      },
+    ];
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
