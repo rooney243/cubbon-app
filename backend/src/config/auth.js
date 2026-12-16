@@ -2,7 +2,7 @@ import "dotenv/config";
 
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
-import { admin } from "better-auth/plugins"
+import { admin } from "better-auth/plugins";
 import { prisma } from "./prisma.js";
 import { resend } from "./resend.js";
 
@@ -11,10 +11,19 @@ export const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL,
   secret: process.env.BETTER_AUTH_SECRET,
 
-  // Allowed Origins
-  trustedOrigins: ["http://localhost:3000"
-    ,"https://cubbon-app.netlify.app/"
+  // Allowed Origins (تمت إزالة الشرطة المائلة / من النهاية)
+  trustedOrigins: [
+    "http://localhost:3000",
+    "https://cubbon-app.netlify.app",
   ],
+
+  // ضروري جداً لعمل الكوكيز بين Netlify و Render
+  advanced: {
+    defaultCookieAttributes: {
+      sameSite: "none",
+      secure: true,
+    },
+  },
 
   // Database
   database: prismaAdapter(prisma, {
@@ -27,10 +36,8 @@ export const auth = betterAuth({
     requireEmailVerification: true,
   },
 
-    plugins: [
-        admin() 
-    ],
-    
+  plugins: [admin()],
+
   // Email Verification
   emailVerification: {
     sendOnSignUp: true,
