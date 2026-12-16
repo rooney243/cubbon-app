@@ -2,7 +2,7 @@ import { createAuthClient } from "better-auth/react";
 
 import { adminClient } from "better-auth/client/plugins"
 export const authClient = createAuthClient({
-baseURL: "https://onrender.com",
+baseURL: "https://cubbon-app.onrender.com",
 fetchOptions: {
 credentials: "include",
 
