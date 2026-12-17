@@ -2,17 +2,7 @@ import "dotenv/config";
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { admin } from "better-auth/plugins";
-import nodemailer from "nodemailer";
 import { prisma } from "./prisma.js";
-
-// إعداد مرسل البريد عبر Gmail
-const transporter = nodemailer.createTransport({
-  service: "gmail",
-  auth: {
-    user: process.env.GMAIL_USER, // بريدك في Gmail
-    pass: process.env.GMAIL_APP_PASSWORD, // الرمز المكون من 16 حرفاً
-  },
-});
 
 export const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL,
@@ -47,21 +37,33 @@ export const auth = betterAuth({
 
     sendVerificationEmail: async ({ user, url }) => {
       try {
-        await transporter.sendMail({
-          from: `"Cubbon App" <${process.env.GMAIL_USER}>`,
-          to: user.email,
-          subject: "Verify your email address",
-          html: `
-            <div>
-              <h2>Welcome!</h2>
-              <p>Please verify your email address by clicking below:</p>
-              <a href="${url}">Verify Email</a>
-            </div>
-          `,
-          text: `Verify your email address: ${url}`,
+        const response = await fetch("https://brevo.com", {
+          method: "POST",
+          headers: {
+            "accept": "application/json",
+            "api-key": process.env.BREVO_API_KEY,
+            "content-type": "application/json",
+          },
+          body: JSON.stringify({
+            sender: { name: "Cubbon App", email: process.env.GMAIL_USER },
+            to: [{ email: user.email }],
+            subject: "Verify your email address",
+            htmlContent: `
+              <div>
+                <h2>Welcome!</h2>
+                <p>Please verify your email address by clicking below:</p>
+                <a href="${url}">Verify Email</a>
+              </div>
+            `,
+          }),
         });
+
+        if (!response.ok) {
+          const err = await response.json();
+          console.error("Brevo Error:", err);
+        }
       } catch (error) {
-        console.error("Nodemailer Error:", error);
+        console.error("Email Error:", error);
       }
     },
   },
