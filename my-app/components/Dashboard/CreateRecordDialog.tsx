@@ -26,14 +26,14 @@ import { Plus } from "lucide-react"
 
 
  const createSchema = z.object({
-  zone: z.string().trim().min(1, "Required"),
-  feeder: z.string().trim().min(1, "Required"),
+//   zone: z.string().trim().min(1, "Required"),
+//   feeder: z.string().trim().min(1, "Required"),
   startPoint: z.string().trim().min(1, "Required"),
   trid: z.string().trim().min(1, "Required"),
   describe: z.string().trim().min(1, "Required"),
   smid: z.string().trim().min(1, "Required"),
   enclouser: z.string().trim().min(1, "Required"),
-  team: z.string().trim().min(1, "Required"),
+//   team: z.string().trim().min(1, "Required"),
 })
 
 type CreateTodo = z.infer<typeof createSchema>
@@ -51,7 +51,12 @@ export default function CreateRecordDialog() {
 
   async function handleCreate(data: CreateTodo) {
     try {
-      await createTodo(data)
+      await createTodo({
+        ...data,
+        zone:'sdsad',
+        feeder:'weq',
+        team:'2',
+        })
 
       toast.success("Todo created")
       reset()
@@ -81,7 +86,7 @@ export default function CreateRecordDialog() {
           </DialogHeader>
 
           <FieldGroup>
-            <Field>
+            {/* <Field>
               <Label htmlFor="zone">Zone</Label>
               <Input id="zone" {...register("zone")} aria-invalid={!!errors.zone} />
               {errors.zone && <p className="text-xs text-destructive">{errors.zone.message}</p>}
@@ -91,7 +96,7 @@ export default function CreateRecordDialog() {
               <Label htmlFor="feeder">Feeder</Label>
               <Input id="feeder" {...register("feeder")} aria-invalid={!!errors.feeder} />
               {errors.feeder && <p className="text-xs text-destructive">{errors.feeder.message}</p>}
-            </Field>
+            </Field> */}
 
             <Field>
               <Label htmlFor="startPoint">Start Point</Label>
@@ -105,11 +110,7 @@ export default function CreateRecordDialog() {
               {errors.trid && <p className="text-xs text-destructive">{errors.trid.message}</p>}
             </Field>
 
-            <Field>
-              <Label htmlFor="describe">Describe</Label>
-              <Input id="describe" {...register("describe")} aria-invalid={!!errors.describe} />
-              {errors.describe && <p className="text-xs text-destructive">{errors.describe.message}</p>}
-            </Field>
+            
 
             <Field>
               <Label htmlFor="smid">SMID</Label>
@@ -124,10 +125,15 @@ export default function CreateRecordDialog() {
             </Field>
 
             <Field>
+              <Label htmlFor="describe">Describe</Label>
+              <Input id="describe" {...register("describe")} aria-invalid={!!errors.describe} />
+              {errors.describe && <p className="text-xs text-destructive">{errors.describe.message}</p>}
+            </Field>
+            {/* <Field>
               <Label htmlFor="team">Team</Label>
               <Input id="team" {...register("team")} aria-invalid={!!errors.team} />
               {errors.team && <p className="text-xs text-destructive">{errors.team.message}</p>}
-            </Field>
+            </Field> */}
           </FieldGroup>
 
           <DialogFooter>

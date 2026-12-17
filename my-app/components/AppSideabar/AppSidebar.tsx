@@ -6,6 +6,8 @@ import {
   Settings,
   User,
   LogOut,
+  Table,
+  Users,
 } from "lucide-react"
 
 import {
@@ -24,6 +26,8 @@ import { useRouter } from "next/navigation"
 
 const menuItems = [
   { title: "Dashboard", url: "/dashboard", icon: Home },
+  { title: "My Tables", url: "/tables", icon: Table },
+  { title: "Team & Users", url: "/team-and-users", icon: Users },
   { title: "Profile", url: "/profile", icon: User },
   { title: "Settings", url: "/settings", icon: Settings },
 ]
