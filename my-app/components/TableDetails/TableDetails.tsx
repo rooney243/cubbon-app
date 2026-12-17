@@ -1,8 +1,16 @@
-import React from 'react'
+import TableDetailHeader from './TableDetailHeader/TableDetailHeader'
+import TableDetailsContent from './TableDetailsContent/TableDetailsContent'
 
 const TableDetails = () => {
+
+
+
   return (
-    <div>TableDetails</div>
+    
+    <>
+    <TableDetailHeader/>
+    <TableDetailsContent/>
+    </>
   )
 }
 

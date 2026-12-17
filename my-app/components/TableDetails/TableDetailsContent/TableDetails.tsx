@@ -1,0 +1,114 @@
+import {
+Table,
+TableBody,
+TableCell,
+TableHead,
+TableHeader,
+TableRow,
+} from "@/components/ui/table"
+
+import { Skeleton } from "@/components/ui/skeleton"
+
+
+import {
+EditableCell,
+Todo,
+TodoField,
+todoFields,
+todoLabels,
+} from "./EditTableCell"
+
+
+import { authClient } from "@/lib/auth-client"
+import AlertDeleteDialog from "./AlertDeleteDialog"
+
+type Props = {
+todos: Todo[]
+loading: boolean
+onUpdate: (id: string, field: TodoField, value: string) => Promise<void>
+onDelete: (id: string) => Promise<void>
+}
+
+export default function TableDetails({
+todos,
+loading,
+onUpdate,
+onDelete,
+}: Props) {
+const { data: session } = authClient.useSession()
+
+const isAdmin = session?.user.role === "admin"
+const columnCount = todoFields.length + (isAdmin ? 2 : 1)
+
+
+return (
+<Table>
+<TableHeader>
+<TableRow>
+{todoFields.map((field) => (
+<TableHead key={field}>
+{todoLabels[field]}
+</TableHead>
+))}
+
+      
+
+      <TableHead className="w-12">
+        <span className="sr-only">Actions</span>
+      </TableHead>
+    </TableRow>
+  </TableHeader>
+
+  <TableBody>
+
+    {loading ? (
+      Array.from({ length: 5 }).map((_, index) => (
+        <TableRow key={index}>
+          {Array.from({ length: columnCount }).map((_, cellIndex) => (
+            <TableCell key={cellIndex}>
+              <Skeleton className="h-5 w-24" />
+            </TableCell>
+          ))}
+        </TableRow>
+      ))
+    ) :todos?.length === 0  ? (
+      <TableRow>
+        <TableCell
+          colSpan={columnCount}
+          className="h-24 text-center text-muted-foreground"
+        >
+          No todos found.
+        </TableCell>
+      </TableRow>
+    ) : (
+      todos?.map((todo) => (
+        <TableRow key={todo.id}>
+          {todoFields.map((field) => (
+            <TableCell key={field}>
+              <EditableCell
+value={field === "team" ? todo.team?.name : todo[field]}           
+     field={field}
+                onSave={(value) => onUpdate(todo.id, field, value)}
+              />
+            </TableCell>
+          ))}
+
+          {/* {isAdmin && (
+            <TableCell>
+              {todo?.team?.name }
+            </TableCell>
+          )} */}
+
+          <TableCell>
+            <AlertDeleteDialog
+              onDelete={() => onDelete(todo.id)}
+            />
+          </TableCell>
+        </TableRow>
+      ))
+    )}
+  </TableBody>
+</Table>
+
+)
+}
