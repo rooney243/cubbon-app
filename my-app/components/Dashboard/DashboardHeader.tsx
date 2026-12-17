@@ -1,8 +1,9 @@
 import React from 'react'
 import { Download, Plus, Upload } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import CreateRecordDialog from './CreateRecordDialog'
 
-const DashboardHeader = ({ onAdd }: { onAdd: () => void }) => {
+const DashboardHeader = () => {
   return (
 <div className="flex items-center justify-between gap-4  pt-5">
   <div>
@@ -23,10 +24,13 @@ const DashboardHeader = ({ onAdd }: { onAdd: () => void }) => {
       Import
     </Button>
 
-    <Button onClick={onAdd} variant={'outline'}>
+    <Button onClick={()=>{console.log('hello world!');
+    }} variant={'outline'}>
       <Plus className="size-4" />
       Add Record
     </Button>
+    <CreateRecordDialog/>
+
   </div>
 </div>
 

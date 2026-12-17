@@ -9,7 +9,6 @@ TableRow,
 
 import { Skeleton } from "@/components/ui/skeleton"
 
-import TodoCreateRow, { CreateTodo } from "./TodoCreateRow"
 import TodoDeleteDialog from "./TodoDeleteDialog"
 
 import {
@@ -25,9 +24,6 @@ import { authClient } from "@/lib/auth-client"
 type Props = {
 todos: Todo[]
 loading: boolean
-creating: boolean
-onCancelCreate: () => void
-onCreate: (data: CreateTodo) => Promise<void>
 onUpdate: (id: string, field: TodoField, value: string) => Promise<void>
 onDelete: (id: string) => Promise<void>
 }
@@ -35,9 +31,6 @@ onDelete: (id: string) => Promise<void>
 export default function TodoTableContent({
 todos,
 loading,
-creating,
-onCancelCreate,
-onCreate,
 onUpdate,
 onDelete,
 }: Props) {
@@ -66,12 +59,6 @@ return (
   </TableHeader>
 
   <TableBody>
-    {creating && (
-      <TodoCreateRow
-        onCancel={onCancelCreate}
-        onSave={onCreate}
-      />
-    )}
 
     {loading ? (
       Array.from({ length: 5 }).map((_, index) => (
@@ -83,7 +70,7 @@ return (
           ))}
         </TableRow>
       ))
-    ) :todos?.length === 0 && !creating ? (
+    ) :todos?.length === 0  ? (
       <TableRow>
         <TableCell
           colSpan={columnCount}

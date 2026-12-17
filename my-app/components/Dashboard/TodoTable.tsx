@@ -7,22 +7,14 @@ import TodoTableToolbar from "./TodoTableToolbar"
 import TodoTablePagination from "./TodoTablePagination"
 import TodoTableContent from "./TodoTableContent"
 import { Todo, TodoField } from "./TodoTableColumns"
-import { CreateTodo } from "./TodoCreateRow"
 
 import {
   getTodos,
-  createTodo,
   updateTodo,
   deleteTodo,
 } from "./services/TodoServices"
 
-export default function TodoTable({
-  creating,
-  onCreatingChange,
-}: {
-  creating: boolean
-  onCreatingChange: (value: boolean) => void
-}) {
+export default function TodoTable() {
   const [todos, setTodos] = useState<Todo[]>([])
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState("")
@@ -53,24 +45,6 @@ export default function TodoTable({
     loadTodos()
   }, [page, sortOrder])
 
-  // Create todo
-  async function handleCreate(data: CreateTodo) {
-    try {
-        console.log('workinggggggggggggggg!');
-        
-      const result = await createTodo(data)
-
-      setTodos((current) => [result.data, ...current])
-      onCreatingChange(false)
-
-      toast.success("Todo created")
-    } catch (error) {
-      toast.error(
-        error instanceof Error ? error.message : "Failed to create todo"
-      )
-      throw error
-    }
-  }
 
   // Update todo
   async function handleUpdate(
@@ -131,9 +105,6 @@ export default function TodoTable({
       <TodoTableContent
         todos={todos}
         loading={loading}
-        creating={creating}
-        onCancelCreate={() => onCreatingChange(false)}
-        onCreate={handleCreate}
         onUpdate={handleUpdate}
         onDelete={handleDelete}
       />
