@@ -4,9 +4,8 @@ import { redirect } from 'next/navigation'
 import { getSession } from '@/actions/get-session'
 const Home = async () => {
 const session=await getSession()
-console.log(session);
 
-if (session.user) {
+if (session) {
     redirect("/dashboard")
   }
 
