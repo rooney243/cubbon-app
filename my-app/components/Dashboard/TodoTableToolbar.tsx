@@ -55,11 +55,9 @@ export default function TodoTableToolbar({
 
         <div className="flex shrink-0 items-center gap-2">
           <Suspense fallback={null}>
-            <div className="flex items-center gap-2">
               <RecordFilter items={zoneItems} paramKey="zone" />
               <RecordFilter items={feederItems} paramKey="feeder" />
               <RecordFilter items={teamItems} paramKey="team" />
-            </div>
           </Suspense>
 
           <Button variant="outline" onClick={onSort}>
