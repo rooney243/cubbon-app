@@ -20,9 +20,9 @@ export default function TodoTableToolbar({
         <Input
           value={search}
           onChange={(event) => onSearch(event.target.value)}
-          placeholder="Search todos..."
+          placeholder="Search ..."
           className="pl-8"
-          aria-label="Search todos"
+          aria-label="Search "
         />
       </div>
       <Button variant="outline" onClick={onSort}>
