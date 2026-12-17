@@ -6,24 +6,24 @@ const DashboardHeader = ({ onAdd }: { onAdd: () => void }) => {
   return (
 <div className="flex items-center justify-between gap-4">
   <div>
-    <h2>Records</h2>
+    <h2 className='size-6 font-bold'>Records</h2>
     <p className="text-sm text-muted-foreground">
       Manage and organize your records.
     </p>
   </div>
 
   <div className="flex items-center gap-2">
-    <Button>
+    <Button variant={'secondary'}>
       <Download className="size-4" />
       Export
     </Button>
 
-    <Button>
+    <Button variant={'secondary'}>
       <Upload className="size-4" />
       Import
     </Button>
 
-    <Button onClick={onAdd}>
+    <Button onClick={onAdd} variant={'outline'}>
       <Plus className="size-4" />
       Add Record
     </Button>
