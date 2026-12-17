@@ -52,18 +52,20 @@ const teamItems = [
           aria-label="Search "
         />
       </div>
-      <Suspense fallback={null}>
-  <div className="flex gap-2">
-    <RecordFilter items={zoneItems} paramKey="zone" />
-    <RecordFilter items={feederItems} paramKey="feeder" />
-    <RecordFilter items={teamItems} paramKey="team" />
-  </div>
-</Suspense>
-      <Button variant="outline" onClick={onSort}>
-        <ArrowUpDown className="size-4" />
-        {sortOrder === "asc" ? "Newest" : "Oldest"}
-      </Button>
-      
+<div className="flex flex-wrap items-center gap-2">
+  <Suspense fallback={null}>
+    <div className="flex flex-wrap gap-2">
+      <RecordFilter items={zoneItems} paramKey="zone" />
+      <RecordFilter items={feederItems} paramKey="feeder" />
+      <RecordFilter items={teamItems} paramKey="team" />
+    </div>
+  </Suspense>
+
+  <Button variant="outline" onClick={onSort}>
+    <ArrowUpDown className="size-4" />
+    {sortOrder === "asc" ? "Newest" : "Oldest"}
+  </Button>
+</div>
     </div>
   )
 }

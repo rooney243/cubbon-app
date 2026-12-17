@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button"
 
 const DashboardHeader = ({ onAdd }: { onAdd: () => void }) => {
   return (
-<div className="flex items-center justify-between gap-4">
+<div className="flex items-center justify-between gap-4  pt-5">
   <div>
     <h2 className='size-6 font-bold'>Records</h2>
     <p className="text-sm text-muted-foreground">
