@@ -5,7 +5,7 @@ import { getSession } from '@/actions/get-session'
 const Home = async () => {
 const session=await getSession()
 
-if (session) {
+if (session.user) {
     redirect("/dashboard")
   }
 
