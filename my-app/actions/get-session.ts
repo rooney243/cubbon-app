@@ -4,6 +4,11 @@ import { cookies } from "next/headers"
 export async function getSession() {
   const cookieStore = await cookies()
 
+console.log(
+  "SESSION COOKIES:",
+  cookieStore.getAll().map((cookie) => cookie.name)
+)
+
   const cookieHeader = cookieStore
     .getAll()
     .map(({ name, value }) => `${name}=${value}`)
