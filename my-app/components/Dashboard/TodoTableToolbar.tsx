@@ -14,7 +14,7 @@ export default function TodoTableToolbar({
   onSort: () => void
 }) {
   return (
-    <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex w-full my-2 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
       <div className="relative w-full sm:max-w-xs">
         <Search className="absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
         <Input

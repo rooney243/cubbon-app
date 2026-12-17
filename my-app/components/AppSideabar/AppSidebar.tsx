@@ -40,7 +40,6 @@ const handleLogout = async () => {
       <SidebarHeader className="p-4">
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton size="lg" className="h-auto">
               
 
                <Link href="/dashboard" className="font-semibold">
@@ -48,7 +47,6 @@ const handleLogout = async () => {
         </Link>
 
               {/* <ChevronsUpDown className="ml-auto" /> */}
-            </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
