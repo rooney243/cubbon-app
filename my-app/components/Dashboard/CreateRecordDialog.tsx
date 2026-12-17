@@ -23,7 +23,6 @@ import { toast } from "sonner"
 import z from "zod"
 import { Plus } from "lucide-react"
 
-type CreateTodo = z.infer<typeof createSchema>
 
 
  const createSchema = z.object({
@@ -36,6 +35,8 @@ type CreateTodo = z.infer<typeof createSchema>
   enclouser: z.string().trim().min(1, "Required"),
   team: z.string().trim().min(1, "Required"),
 })
+
+type CreateTodo = z.infer<typeof createSchema>
 
 export default function CreateRecordDialog() {
 
@@ -65,11 +66,10 @@ export default function CreateRecordDialog() {
     <Dialog >
       <form onSubmit={handleSubmit(handleCreate)}>
         <DialogTrigger render={
-            <>
-              <Plus className="size-4" />
-            <Button variant="outline">Add Record</Button>
-            </>
-            
+            <Button variant="outline">
+                      <Plus className="size-4" />
+        
+                Add Record</Button>
             } />
 
         <DialogContent className="sm:max-w-sm">
