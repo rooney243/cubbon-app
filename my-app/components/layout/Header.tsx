@@ -1,18 +1,27 @@
 "use client"
 
-import Link from "next/link"
 import { SidebarTrigger } from "../ui/sidebar"
+import { Avatar, AvatarFallback } from "../ui/avatar"
+import { authClient } from "@/lib/auth-client"
 
 export function Header() {
+    const {data}= authClient.useSession()
+    
   return (
     <header className="border-b bg-background">
 
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6">
                                          <SidebarTrigger />
-        <Link href="/dashboard" className="font-semibold">
-          Cubon App
-        </Link>
-
+       
+        <Avatar>
+ <AvatarFallback className="text-lg font-semibold">
+             {data?.user.name
+    .split(" ")
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase()}
+          </AvatarFallback>              </Avatar>
+          
         
       </div>
     </header>

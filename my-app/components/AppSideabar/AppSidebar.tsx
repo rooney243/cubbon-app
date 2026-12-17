@@ -18,11 +18,6 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
 
-import {
-  Avatar,
-  AvatarFallback,
-} from "@/components/ui/avatar"
-
 import { Separator } from "@/components/ui/separator"
 import { authClient } from "@/lib/auth-client"
 import { useRouter } from "next/navigation"
@@ -34,7 +29,6 @@ const menuItems = [
 ]
 
 export function AppSidebar() {
-  const {data} = authClient.useSession()
 const router = useRouter()
 const handleLogout = async () => {
   await authClient.signOut()
@@ -47,24 +41,11 @@ const handleLogout = async () => {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" className="h-auto">
-              <Avatar>
- <AvatarFallback className="text-lg font-semibold">
-             {data?.user.name
-    .split(" ")
-    .map((part) => part[0])
-    .join("")
-    .toUpperCase()}
-          </AvatarFallback>              </Avatar>
+              
 
-              <div className="flex flex-col  text-left">
-                <span className="font-semibold">{data?.user.name}</span>
-                <span className="text-xs text-muted-foreground">
-                  {data?.user.email}
-                </span>
-                <span className="text-xs text-muted-foreground">
-                  {5}
-                </span>
-              </div>
+               <Link href="/dashboard" className="font-semibold">
+          Cubbon App
+        </Link>
 
               {/* <ChevronsUpDown className="ml-auto" /> */}
             </SidebarMenuButton>

@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Cubon App",
+  title: "Cubbon App",
   description: "Cubon dashboard",
 };
 
