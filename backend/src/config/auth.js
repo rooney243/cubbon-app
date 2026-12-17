@@ -11,6 +11,8 @@ export const auth = betterAuth({
   trustedOrigins: [
     "http://localhost:3000",
     "https://cubbon-app.netlify.app",
+    "    https://cubbon-app.cubonapp.workers.dev/login"
+
   ],
 
   advanced: {
