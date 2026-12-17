@@ -2,6 +2,7 @@ import { ArrowUpDown, Search } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import RecordFilter from "./RecordFilter"
+import { Suspense } from "react"
 
 export default function TodoTableToolbar({
   search,
@@ -15,13 +16,29 @@ export default function TodoTableToolbar({
   onSort: () => void
 }) {
 
-    const recordItems=[
-  { label: "All", value: "all" },
-  { label: "Banana", value: "banana" },
-  { label: "Blueberry", value: "blueberry" },
-  { label: "Grapes", value: "grapes" },
-  { label: "Pineapple", value: "pineapple" },
-] 
+  const zoneItems = [
+  { label: "All Zones", value: "all" },
+  { label: "Zone 1", value: "zone-1" },
+  { label: "Zone 2", value: "zone-2" },
+  { label: "Zone 3", value: "zone-3" },
+  { label: "Zone 4", value: "zone-4" },
+]
+
+const feederItems = [
+  { label: "All Feeders", value: "all" },
+  { label: "Feeder A", value: "feeder-a" },
+  { label: "Feeder B", value: "feeder-b" },
+  { label: "Feeder C", value: "feeder-c" },
+  { label: "Feeder D", value: "feeder-d" },
+]
+
+const teamItems = [
+  { label: "All Teams", value: "all" },
+  { label: "Team Alpha", value: "team-alpha" },
+  { label: "Team Beta", value: "team-beta" },
+  { label: "Team Gamma", value: "team-gamma" },
+  { label: "Team Delta", value: "team-delta" },
+]
   return (
 
     <div className="flex w-full my-2 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
@@ -35,7 +52,13 @@ export default function TodoTableToolbar({
           aria-label="Search "
         />
       </div>
-      <RecordFilter items={recordItems} paramKey="zone"/>
+      <Suspense fallback={null}>
+  <div className="flex gap-2">
+    <RecordFilter items={zoneItems} paramKey="zone" />
+    <RecordFilter items={feederItems} paramKey="feeder" />
+    <RecordFilter items={teamItems} paramKey="team" />
+  </div>
+</Suspense>
       <Button variant="outline" onClick={onSort}>
         <ArrowUpDown className="size-4" />
         {sortOrder === "asc" ? "Newest" : "Oldest"}
