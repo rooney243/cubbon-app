@@ -13,8 +13,7 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  cacheComponents: false,
-  partialPrefetching: true,
+
   turbopack: {
     rules: {
       "*.css": {
