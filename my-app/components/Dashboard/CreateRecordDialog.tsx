@@ -1,6 +1,5 @@
 "use client"
 
-import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 
@@ -22,6 +21,7 @@ import { Label } from "@/components/ui/label"
 import { createTodo } from "./services/TodoServices"
 import { toast } from "sonner"
 import z from "zod"
+import { Plus } from "lucide-react"
 
 type CreateTodo = z.infer<typeof createSchema>
 
@@ -38,7 +38,6 @@ type CreateTodo = z.infer<typeof createSchema>
 })
 
 export default function CreateRecordDialog() {
-  const [open, setOpen] = useState(false)
 
   const {
     register,
@@ -55,7 +54,6 @@ export default function CreateRecordDialog() {
 
       toast.success("Todo created")
       reset()
-      setOpen(false)
     } catch (error) {
       toast.error(
         error instanceof Error ? error.message : "Failed to create todo"
@@ -64,9 +62,15 @@ export default function CreateRecordDialog() {
   }
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog >
       <form onSubmit={handleSubmit(handleCreate)}>
-        <DialogTrigger render={<Button variant="outline">Open Dialog</Button>} />
+        <DialogTrigger render={
+            <>
+              <Plus className="size-4" />
+            <Button variant="outline">Add Record</Button>
+            </>
+            
+            } />
 
         <DialogContent className="sm:max-w-sm">
           <DialogHeader>

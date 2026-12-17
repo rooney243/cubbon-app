@@ -1,5 +1,6 @@
+'use client'
 import React from 'react'
-import { Download, Plus, Upload } from "lucide-react"
+import { Download, Upload } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import CreateRecordDialog from './CreateRecordDialog'
 
@@ -24,11 +25,7 @@ const DashboardHeader = () => {
       Import
     </Button>
 
-    <Button onClick={()=>{console.log('hello world!');
-    }} variant={'outline'}>
-      <Plus className="size-4" />
-      Add Record
-    </Button>
+    
     <CreateRecordDialog/>
 
   </div>
