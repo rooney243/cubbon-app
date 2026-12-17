@@ -38,8 +38,8 @@ router.replace(query ? `${pathname}?${query}` : pathname)
 }
     return (
     <Select items={items} value={currentValue} onValueChange={handleChange}>
-      <SelectTrigger className="w-full max-w-48">
-        <SelectValue />
+<SelectTrigger className="w-full min-w-0">
+            <SelectValue />
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>

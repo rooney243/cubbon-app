@@ -41,8 +41,8 @@ export default function TodoTableToolbar({
 }) {
   return (
     <div className="my-2 w-full overflow-x-auto">
-      <div className="flex min-w-max items-center justify-between gap-2">
-        <div className="relative w-64 shrink-0">
+<div className="flex w-full items-center gap-2">
+<div className="relative basis-1/4 min-w-0">
           <Search className="absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             value={search}
@@ -53,8 +53,7 @@ export default function TodoTableToolbar({
           />
         </div>
 
-        <div className="flex shrink-0 items-center gap-2">
-          <Suspense fallback={null}>
+<div className="flex basis-3/4 min-w-0 items-center gap-2">          <Suspense fallback={null}>
               <RecordFilter items={zoneItems} paramKey="zone" />
               <RecordFilter items={feederItems} paramKey="feeder" />
               <RecordFilter items={teamItems} paramKey="team" />
