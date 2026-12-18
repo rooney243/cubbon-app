@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic"
 import ProfileContent from '@/components/Profile/ProfileContent'
 import React from 'react'
 
