@@ -47,7 +47,7 @@ export function FieldInput() {
     const { error } = await authClient.signIn.email({
     email: data.email,
     password: data.password,
-      callbackURL: "/dashboard",
+      callbackURL: "/",
     })
     
     if (error) {
