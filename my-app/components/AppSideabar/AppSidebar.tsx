@@ -8,6 +8,7 @@ import {
   LogOut,
   Table,
   Users,
+  Table2,
 } from "lucide-react"
 
 import {
@@ -24,7 +25,7 @@ import { Separator } from "@/components/ui/separator"
 import { authClient } from "@/lib/auth-client"
 import { useRouter } from "next/navigation"
 
-const menuItems = [
+const adminItems = [
   { title: "Dashboard", url: "/dashboard", icon: Home },
   { title: "My Tables", url: "/tables", icon: Table },
   { title: "Team & Users", url: "/team-and-users", icon: Users },
@@ -32,13 +33,23 @@ const menuItems = [
   { title: "Settings", url: "/settings", icon: Settings },
 ]
 
+const userItems = [
+   {title: "My Table",url: "/my-table",icon: Table2},
+  { title: "Profile", url: "/profile", icon: User },
+  { title: "Settings", url: "/settings", icon: Settings },
+]
+
+
 export function AppSidebar() {
 const router = useRouter()
 const handleLogout = async () => {
   await authClient.signOut()
   router.push("/login")
 }
-  return (
+
+const {data}= authClient.useSession()
+const isAdmin=data?.user?.role==='admin'
+return (
     <Sidebar>
       {/* User Information */}
       <SidebarHeader className="p-4">
@@ -60,7 +71,7 @@ const handleLogout = async () => {
       {/* Navigation */}
       <SidebarContent>
           <SidebarMenu >
-            {menuItems.map((item) => (
+            {(isAdmin ? adminItems : userItems).map((item) => (
               <SidebarMenuItem  key={item.url}>
                 <SidebarMenuButton >
                   <item.icon />

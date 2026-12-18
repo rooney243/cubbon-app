@@ -23,9 +23,9 @@ export function Header() {
         </AvatarFallback>
       </Avatar>
 
-      <div className="text-sm font-medium">
+      {/* <div className="text-sm font-medium">
         {data?.user.name}
-      </div>
+      </div> */}
     </div>
   </div>
 </header>
