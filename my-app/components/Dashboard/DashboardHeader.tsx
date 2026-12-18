@@ -1,36 +1,17 @@
-'use client'
-import React from 'react'
-import { Download, Upload } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import CreateRecordDialog from './CreateRecordDialog'
+import { getSession } from "@/actions/get-session"
 
-const DashboardHeader = () => {
+const DashboardHeader = async() => {
+    const {data}=await getSession()
   return (
-<div className="flex items-center justify-between gap-4  pt-5">
-  <div>
-    <h2 className='size-6 font-bold'>Records</h2>
-    <p className="text-sm text-muted-foreground">
-      Manage and organize your records.
-    </p>
-  </div>
+  <div className="space-y-1">
+      <h1 className="text-2xl font-semibold tracking-tight">
+        Welcome back, {data.user.name || "there"} 👋
+      </h1>
 
-  <div className="flex items-center gap-2">
-    <Button variant={'secondary'}>
-      <Download className="size-4" />
-      Export
-    </Button>
-
-    <Button variant={'secondary'}>
-      <Upload className="size-4" />
-      Import
-    </Button>
-
-    
-    <CreateRecordDialog/>
-
-  </div>
-</div>
-
+      <p className="text-sm text-muted-foreground">
+        Here&apos;s an overview of your workspace and recent records.
+      </p>
+    </div>
 )
 }
 

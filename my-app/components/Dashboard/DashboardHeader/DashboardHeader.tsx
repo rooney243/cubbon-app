@@ -1,8 +1,13 @@
 import React from 'react'
+import DashboardWelcome from './DashboardWelcome'
+import DashboardCards from './DashboardCards'
 
 const DashboardHeader = () => {
   return (
-    <div>DashboardHeader</div>
+    <>
+        <DashboardWelcome/>
+        <DashboardCards/> 
+    </>
   )
 }
 

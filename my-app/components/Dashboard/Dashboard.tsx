@@ -1,13 +1,13 @@
 import React from 'react'
 import DashboardHeader from "@/components/Dashboard/DashboardHeader"
-import TodoTable from "@/components/Dashboard/TodoTable"
+import CurrentlyWorkingTable from './CurrentlyWorkingTable/CurrentlyWorkingTable'
 
 const Dashboard = () => {
 
   return (
         <div className="space-y-6">
           <DashboardHeader  />
-          <TodoTable/>
+          <CurrentlyWorkingTable/>
         </div>
 )
 }
