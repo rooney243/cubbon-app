@@ -1,7 +1,7 @@
 import { getSession } from "@/actions/get-session"
 
 const DashboardHeader = async() => {
-    const {data}=await getSession()
+    const data=await getSession()
 console.log(data);
 
     return (
