@@ -1,7 +1,9 @@
-import { getSession } from "@/actions/get-session"
+'use client'
+import { authClient } from "@/lib/auth-client";
 
-const DashboardWelcome = async () => {
-  const { data } = await getSession()
+const DashboardWelcome =  () => {
+    const {data}= authClient.useSession()
+console.log(data);
 
   return (
     <div className="relative isolate overflow-hidden rounded-xl bg-gradient-to-r from-blue-50 via-indigo-50 to-blue-100 px-6 py-7">

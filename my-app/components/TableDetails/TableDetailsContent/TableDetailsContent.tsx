@@ -104,7 +104,7 @@ export default function TableDetailsContent() {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <TableToolbar
         search={search}
         onSearch={(value) => {

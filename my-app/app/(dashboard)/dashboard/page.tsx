@@ -1,6 +1,6 @@
 import Dashboard from "@/components/Dashboard/Dashboard";
 
-export default function DashboardPage() {
+const page=()=> {
 
   return (
     <>
@@ -12,3 +12,5 @@ export default function DashboardPage() {
 
 )
 }
+
+export default page

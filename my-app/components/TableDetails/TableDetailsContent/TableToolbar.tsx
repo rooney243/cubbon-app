@@ -1,6 +1,11 @@
-import { ArrowUpDown, Search } from "lucide-react"
+import { Search, SlidersHorizontal, ArrowUpDown } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
 import RecordFilter from "./RecordFilter"
 import { Suspense } from "react"
 
@@ -40,30 +45,54 @@ export default function TableToolbar({
   onSort: () => void
 }) {
   return (
-    <div className="my-2 w-full overflow-x-auto">
-<div className="flex w-full items-center gap-2">
-<div className="relative basis-1/4 min-w-0">
-          <Search className="absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            value={search}
-            onChange={(event) => onSearch(event.target.value)}
-            placeholder="Search ..."
-            className="pl-8"
-            aria-label="Search"
-          />
-        </div>
+    <div className="my-4 flex w-full items-center gap-2">
+      <div className="relative min-w-0 flex-1">
+        <Search className="absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+        <Input
+          value={search}
+          onChange={(event) => onSearch(event.target.value)}
+          placeholder="Search ..."
+          className="pl-8"
+          aria-label="Search"
+        />
+      </div>
 
-<div className="flex basis-3/4 min-w-0 items-center gap-2">          <Suspense fallback={null}>
-              <RecordFilter items={zoneItems} paramKey="zone" />
-              <RecordFilter items={feederItems} paramKey="feeder" />
-              <RecordFilter items={teamItems} paramKey="team" />
-          </Suspense>
+      {/* Mobile */}
+      <div className="sm:hidden">
+        <Popover>
+          <PopoverTrigger >
+              <SlidersHorizontal className="size-4" />
+          </PopoverTrigger>
 
-          <Button variant="outline" onClick={onSort}>
-            <ArrowUpDown className="size-4" />
-            {sortOrder === "asc" ? "Newest" : "Oldest"}
-          </Button>
-        </div>
+          <PopoverContent align="end" className="w-64">
+            <div className="space-y-3">
+              <Suspense fallback={null}>
+                <RecordFilter items={zoneItems} paramKey="zone" />
+                <RecordFilter items={feederItems} paramKey="feeder" />
+                <RecordFilter items={teamItems} paramKey="team" />
+              </Suspense>
+
+              <Button variant="outline" className="w-full" onClick={onSort}>
+                <ArrowUpDown className="size-4" />
+                {sortOrder === "asc" ? "Newest" : "Oldest"}
+              </Button>
+            </div>
+          </PopoverContent>
+        </Popover>
+      </div>
+
+      {/* Desktop */}
+      <div className="hidden items-center gap-2 sm:flex">
+        <Suspense fallback={null}>
+          <RecordFilter items={zoneItems} paramKey="zone" />
+          <RecordFilter items={feederItems} paramKey="feeder" />
+          <RecordFilter items={teamItems} paramKey="team" />
+        </Suspense>
+
+        <Button variant="outline" onClick={onSort}>
+          <ArrowUpDown className="size-4" />
+          {sortOrder === "asc" ? "Newest" : "Oldest"}
+        </Button>
       </div>
     </div>
   )

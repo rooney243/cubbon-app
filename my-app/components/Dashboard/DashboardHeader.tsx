@@ -2,7 +2,9 @@ import { getSession } from "@/actions/get-session"
 
 const DashboardHeader = async() => {
     const {data}=await getSession()
-  return (
+console.log(data);
+
+    return (
   <div className="space-y-1">
       <h1 className="text-2xl font-semibold tracking-tight">
         Welcome back, {data.user.name || "there"} 👋

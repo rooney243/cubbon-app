@@ -1,37 +1,34 @@
-import React from 'react'
 import { Button } from '../../ui/button'
 import { Download, Upload } from 'lucide-react'
 import CreateRecordDialog from '../../Dashboard/CreateRecordDialog'
 
 const TableDetailHeader = () => {
   return (
-<div className="flex items-center justify-between gap-4  pt-5">
-  <div>
-    <h2 className='size-6 font-bold'>Records</h2>
-    <p className="text-sm text-muted-foreground">
-      Manage and organize your records.
-    </p>
-  </div>
+    <div className="flex flex-col gap-4 pt-5 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <h2 className="text-xl font-bold">Records</h2>
+        <p className="text-sm text-muted-foreground">
+          Manage and organize your records.
+        </p>
+      </div>
 
-  <div className="flex items-center gap-2">
-    <Button variant={'secondary'}>
-      <Download className="size-4" />
-      Export
-    </Button>
+      <div className="flex items-center gap-2">
+        <Button variant="secondary" className="flex-1 sm:flex-none">
+          <Download className="size-4" />
+          Export
+        </Button>
 
-    <Button variant={'secondary'}>
-      <Upload className="size-4" />
-      Import
-    </Button>
+        <Button variant="secondary" className="flex-1 sm:flex-none">
+          <Upload className="size-4" />
+          Import
+        </Button>
 
-    
-    <CreateRecordDialog/>
-
-  </div>
-</div>
-
-
-)
+        <div className="flex-1 sm:flex-none">
+          <CreateRecordDialog />
+        </div>
+      </div>
+    </div>
+  )
 }
 
 export default TableDetailHeader
