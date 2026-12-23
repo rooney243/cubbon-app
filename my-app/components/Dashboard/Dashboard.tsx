@@ -10,6 +10,7 @@ const Dashboard = async() => {
   console.log(cookieHeader);
   console.log('done');
   
+  console.log("BEFORE DASHBOARD FETCH");
   
 const response = await fetch("https://cubbon-app.onrender.com/api/dashboard", {
   method: "GET",
@@ -25,6 +26,8 @@ if (!response.ok) {
 }
 
 const { data } = await response.json();
+
+console.log("AFTER DASHBOARD FETCH", response.status);
 
 return (
         <div className="space-y-6 my-5">
