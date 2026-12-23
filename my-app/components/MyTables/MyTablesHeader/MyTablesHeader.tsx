@@ -1,6 +1,6 @@
-import { Button } from '@/components/ui/button'
-import { Plus, Table2 } from 'lucide-react'
+import {  Table2 } from 'lucide-react'
 import React from 'react'
+import CreateTableDialog from './CreateTableDialog'
 
 const MyTablesHeader = () => {
   return (
@@ -20,10 +20,7 @@ const MyTablesHeader = () => {
         </div>
       </div>
 
-      <Button variant={'outline'}>
-        <Plus className="size-4" />
-        Create New Table
-      </Button>
+      <CreateTableDialog/>
     </div>
       )
 }
