@@ -6,6 +6,11 @@ import { cookies } from 'next/headers';
 const Dashboard = async() => {
   const cookieStore = await cookies();
   const cookieHeader = cookieStore.toString();
+  console.log('cookieHeader');
+  console.log(cookieHeader);
+  console.log('done');
+  
+  
 const response = await fetch("https://cubbon-app.onrender.com/api/dashboard", {
   method: "GET",
   headers: {
@@ -15,6 +20,7 @@ const response = await fetch("https://cubbon-app.onrender.com/api/dashboard", {
 });
 
 if (!response.ok) {
+  console.log("Dashboard API status:", response.status);
   throw new Error("Failed to fetch dashboard");
 }
 
