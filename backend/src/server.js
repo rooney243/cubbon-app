@@ -10,9 +10,12 @@ await prisma.$connect();
 
 console.log("Database connected successfully!");
 
-app.listen(PORT, "0.0.0.0", () => {
-  console.log(`Server running on port ${PORT}`);
-});
+const server = app.listen(PORT, "0.0.0.0", () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+
+    server.requestTimeout = 30 * 1000;
+    server.headersTimeout = 35 * 1000;
 
 } catch (error) {
 console.error("Server startup failed:", error);

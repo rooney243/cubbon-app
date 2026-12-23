@@ -1,0 +1,133 @@
+import { addTeam, addUserToTeam, deleteTeam, getAllTeams, getTeam, removeUserFromTeam, updateTeam } from "../services/team.service"
+
+export const getAllTeamsController=async(req,res)=>{
+
+try{
+
+    const teams=await getAllTeams()
+  
+    return res.status(200).json({message:"get Teams Successfully",teams})
+}catch(error)
+{
+return res.status(500).json({message:"Internal Server Error"})
+}
+}
+
+export const getTeamController=async(req,res)=>{
+    const {userId}=req.params
+    try{
+
+        const team=await getTeam(userId)
+      if (!team) {
+    return res.status(404).json({ message: "Team not found" })
+}
+    return res.status(200).json({message:"get Team Successfully",team})
+
+
+    }catch(error)
+    {
+        return res.status(500).json({message:"Internal Server Error"})
+    }
+}
+export const addTeamController=async(req,res)=>{
+    const {name , code}=req.body
+    try{
+
+        const team=await addTeam({name , code})
+
+            return res.status(201).json({message:"create Team Successfully",team})
+
+
+}catch(error)
+{
+    if(error.code==='P2002')
+    {
+     return res.status(409).json({message:"Team code already exists"})
+      
+    }
+        return res.status(500).json({message:"Internal Server Error"})
+
+}
+}
+export const updateTeamController=async(req,res)=>{
+    const teamData=req.body
+    const {teamId}=req.params
+    try{
+        const newTeam=await updateTeam({...teamData,teamId})
+
+                    return res.status(200).json({message:"update Team Successfully",team:newTeam})
+
+    }catch(error)
+    {
+        if(error.code==='P2002')
+    {
+     return res.status(409).json({message: "Team code already exists"})
+      
+    }
+        if (error.code === 'P2025') {
+    return res.status(404).json({
+        message: 'Record not found'
+    })
+}
+                return res.status(500).json({message:"Internal Server Error"})
+    }
+}
+export const deleteTeamController=async(req,res)=>{
+    const {teamId}=req.params
+    try{
+
+        await deleteTeam(teamId)
+
+        return res.status(200).json({message:"delete Team Successfully"})
+    
+
+    }catch(error){
+        if (error.code === 'P2025') {
+    return res.status(404).json({
+        message: 'Record not found'
+    })
+}
+        return res.status(500).json({message:"Internal Server Error"})
+    }
+}
+export const addUserToTeamController=async(req,res)=>{
+    const {userId,teamId}=req.params
+    try{
+       await addUserToTeam(userId,teamId)
+
+       return res.status(200).json({message:"moved Team Successfully"})
+
+    }
+    catch(error){
+         if(error.code==='P2003')
+    {
+  return res.status(400).json({
+        message: 'Invalid team ID'
+    })      
+    }
+        if (error.code === 'P2025') {
+    return res.status(404).json({
+        message: 'Record not found'
+    })
+}
+        return res.status(500).json({message:"Internal Server Error"})
+    }
+}
+export const removeUserFromTeamController=async(req,res)=>{
+    const {userId}=req.params
+    try{
+       await removeUserFromTeam(userId)
+
+       return res.status(200).json({message:"removed Team Successfully"})
+
+    }
+    catch(error){
+        if (error.code === 'P2025') {
+    return res.status(404).json({
+        message: 'User not found'
+    })
+}
+        return res.status(500).json({message:"Internal Server Error"})
+    }
+}
+

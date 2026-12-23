@@ -8,21 +8,28 @@ import { cookieParserMiddleware } from "./middlewares/cookieParser.js";
 import { notFound } from "./middlewares/notFound.js";
 import { errorHandler } from "./middlewares/errorHandler.js";
 import todoRouter from './routes/todo.routes.js'
+import tableRouter from './routes/table.routes.js'
 import { requireAuth } from "./middlewares/requireAuth.js";
+import recordRouter from './routes/record.routes.js'
+import columnRouter from './routes/column.router.js'
+import teamRouter from './routes/team.router.js'
+import { authLimiter, apiLimiter } from "./middlewares/rateLimit.js";
 
 const app = express();
 
 // CORS
 app.use(corsMiddleware);
 
+app.use("/api/auth", authLimiter);
 // Better Auth
 app.all("/api/auth/{*any}", toNodeHandler(auth));
 
 // Global Middlewares
-app.use(express.json());
+app.use(express.json({limit:"1mb"}));
 
 app.use(cookieParserMiddleware);
 
+app.use("/api", apiLimiter);
 
 app.get('/',(req,res)=>{
   
@@ -31,6 +38,10 @@ app.get('/',(req,res)=>{
 })
 
 app.use('/api/todo',requireAuth,todoRouter)
+app.use('/api/table',tableRouter)
+app.use('/api/record',recordRouter)
+app.use('/api/column',columnRouter)
+app.use('/api/team',teamRouter)
 
 // Routes will be added here later
 

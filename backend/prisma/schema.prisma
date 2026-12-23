@@ -106,12 +106,87 @@ model Todo {
 
 model Team {
   id        String   @id @default(cuid())
+  tableId   String?
   name      String
   code      String   @unique
   users     User[]
   todos     Todo[]
+  records   Record[]
+  table     Table?   @relation(fields: [tableId], references: [id], onDelete: SetNull)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@map("team")
+}
+
+model Table {
+  id          String   @id @default(cuid())
+  name        String
+  description String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  isActive    Boolean  @default(false)
+  teams       Team[]
+  records     Record[]
+  columns     Column[]
+}
+
+model Record {
+  id           String        @id @default(cuid())
+  tableId      String
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  teamId       String?
+  table        Table         @relation(fields: [tableId], references: [id], onDelete: Cascade)
+  team         Team?         @relation(fields: [teamId], references: [id], onDelete: SetNull)
+  recordValues RecordValue[]
+
+  @@index([teamId])
+  @@index([tableId])
+}
+
+model Column {
+  id             String               @id @default(cuid())
+  tableId        String
+  name           String
+  description    String
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+  visibility     Boolean              @default(true)
+  table          Table                @relation(fields: [tableId], references: [id], onDelete: Cascade)
+  recordValues   RecordValue[]
+  sourceMappings ColumnValueMapping[] @relation("SourceColumn")
+  targetMappings ColumnValueMapping[] @relation("TargetColumn")
+
+  @@unique([tableId, name])
+  @@index([tableId])
+}
+
+model ColumnValueMapping {
+  id             String   @id @default(cuid())
+  sourceColumnId String
+  targetColumnId String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  sourceColumn Column @relation("SourceColumn", fields: [sourceColumnId], references: [id], onDelete: Cascade)
+  targetColumn Column @relation("TargetColumn", fields: [targetColumnId], references: [id], onDelete: Cascade)
+
+  @@unique([sourceColumnId, targetColumnId])
+  @@index([sourceColumnId])
+  @@index([targetColumnId])
+}
+
+model RecordValue {
+  id        String   @id @default(cuid())
+  recordId  String
+  columnId  String
+  value     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  record Record @relation(fields: [recordId], references: [id], onDelete: Cascade)
+  column Column @relation(fields: [columnId], references: [id], onDelete: Cascade)
+
+  @@unique([recordId, columnId])
 }
