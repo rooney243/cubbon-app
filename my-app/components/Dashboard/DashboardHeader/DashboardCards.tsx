@@ -5,7 +5,7 @@ import {
   ClipboardList,
 } from "lucide-react"
 
-const cards = [
+const fakeCards = [
   {
     title: "Total Records",
     value: "1,248",
@@ -28,10 +28,12 @@ const cards = [
   },
 ]
 
-export default function DashboardCards() {
+export default function DashboardCards({cards}) {
+  console.log(cards);
+  
   return (
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-      {cards.map(({ title, value, icon: Icon }) => (
+      {fakeCards.map(({ title, value, icon: Icon }) => (
         <div
           key={title}
           className="rounded-xl border bg-card p-4 shadow-sm transition-shadow hover:shadow-md sm:p-5"

@@ -1,13 +1,29 @@
 import React from 'react'
 import CurrentlyWorkingTable from './CurrentlyWorkingTable/CurrentlyWorkingTable'
 import DashboardHeader from './DashboardHeader/DashboardHeader'
+import { cookies } from 'next/headers';
 
-const Dashboard = () => {
+const Dashboard = async() => {
+  const cookieStore = await cookies();
+  const cookieHeader = cookieStore.toString();
+const response = await fetch("https://cubbon-app.onrender.com/api/dashboard", {
+  method: "GET",
+  headers: {
+    Cookie: cookieHeader,
+  },
+  cache: "no-store",
+});
 
-  return (
+if (!response.ok) {
+  throw new Error("Failed to fetch dashboard");
+}
+
+const { data } = await response.json();
+
+return (
         <div className="space-y-6 my-5">
-          <DashboardHeader  />
-          <CurrentlyWorkingTable/>
+          <DashboardHeader cards={data?.cards} />
+          <CurrentlyWorkingTable recentRecords={data?.recentRecords} />
         </div>
 )
 }

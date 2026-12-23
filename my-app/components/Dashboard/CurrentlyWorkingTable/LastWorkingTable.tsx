@@ -32,7 +32,9 @@ const records = [
   },
 ]
 
-const LastWorkingTable = () => {
+const LastWorkingTable = ({recentRecords}) => {
+  console.log(recentRecords);
+  
   return (
     <div className="overflow-hidden rounded-lg border">
       <Table>

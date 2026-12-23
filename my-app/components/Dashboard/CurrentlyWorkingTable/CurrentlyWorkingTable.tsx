@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button"
 import { ArrowRight, Zap } from "lucide-react"
 import LastWorkingTable from "./LastWorkingTable"
 
-const CurrentlyWorkingTable = () => {
+const CurrentlyWorkingTable = ({recentRecords}) => {
   return (
     <section className="rounded-xl border bg-card p-4 shadow-sm sm:p-5">
       {/* Section Header */}
@@ -34,7 +34,7 @@ const CurrentlyWorkingTable = () => {
 
       {/* Table */}
       <div className="mt-4">
-        <LastWorkingTable />
+        <LastWorkingTable recentRecords={recentRecords} />
       </div>
     </section>
   )
