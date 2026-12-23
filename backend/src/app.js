@@ -11,8 +11,9 @@ import todoRouter from './routes/todo.routes.js'
 import tableRouter from './routes/table.routes.js'
 import { requireAuth } from "./middlewares/requireAuth.js";
 import recordRouter from './routes/record.routes.js'
-import columnRouter from './routes/column.router.js'
+import columnRouter from './routes/column.routes.js'
 import teamRouter from './routes/team.router.js'
+import dashboardRouter from './routes/dashboard.routes.js'
 import { authLimiter, apiLimiter } from "./middlewares/rateLimit.js";
 
 const app = express();
@@ -42,7 +43,7 @@ app.use('/api/table',tableRouter)
 app.use('/api/record',recordRouter)
 app.use('/api/column',columnRouter)
 app.use('/api/team',teamRouter)
-
+app.use('/api/dashboard',dashboardRouter)
 // Routes will be added here later
 
 // Error Handling

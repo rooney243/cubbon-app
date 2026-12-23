@@ -109,3 +109,6 @@ export const checkRecord=async(teamId,recordId)=>{
     return record
 }
 
+export const getTeamCount=async()=>{
+    return await prisma.team.count()
+}

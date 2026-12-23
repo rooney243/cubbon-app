@@ -107,3 +107,10 @@ export const getMyTable=async(teamId)=>{
     })
     return table
 }
+
+
+export const getTablesCount=async()=>{
+   
+return await prisma.table.count();
+
+}

@@ -119,3 +119,18 @@ export const getRecordByTableId =async(recordId,tableId)=>{
     
     return record
 }
+
+export const getRecordsCount=async()=>{
+    
+    return await prisma.record.count()
+}
+
+export const getRecentRecords=async()=>{
+return prisma.record.findMany({
+take:3,
+orderBy:{
+    createdAt:'desc'
+}
+
+})
+}

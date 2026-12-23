@@ -10,3 +10,14 @@ export const getUser=async(userId)=>{
 
     return user
 }
+
+
+export const getActiveUsersCount=async()=>{
+   
+return await prisma.user.count({
+    where:{
+        banned:false
+    }
+});
+
+}
