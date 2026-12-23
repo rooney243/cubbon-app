@@ -1,6 +1,6 @@
-import { getTable } from "../services/table.service"
-import { getTeam } from "../services/team.service"
-import { getUser } from "../services/user.service"
+import {  getTableById } from "../services/table.service.js"
+import { getTeam } from "../services/team.service.js"
+import { getUser } from "../services/user.service.js"
 
 export const checkTableAccess=async(req,res,next)=>{
 
@@ -32,7 +32,7 @@ try{
         return res.status(404).json({message:"there is no team found!"})
     }
 
-    const table = await getTable(tableId) 
+    const table = await getTableById(tableId) 
 
     if(!table)
     {

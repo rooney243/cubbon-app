@@ -1,10 +1,10 @@
 import express from 'express'
-import { requireAuth } from '../middlewares/requireAuth'
-import { requireRole } from '../middlewares/requireRole'
-import { addTeamController, addUserToTeamController, deleteTeamController, getAllTeamsController, removeUserFromTeamController, updateTeamController } from '../controllers/team.controller'
-import { validate } from '../middlewares/validate'
-import { createTeamBodySchema, deleteTeamParamsSchema, deleteUserTeamParamsSchema, updateTeamBodySchema, updateTeamParamsSchema, updateUserTeamParamsSchema } from '../validators/team.validator'
-import { requireJson } from '../middlewares/requireJson'
+import { requireAuth } from '../middlewares/requireAuth.js'
+import { requireRole } from '../middlewares/requireRole.js'
+import { addTeamController, addUserToTeamController, deleteTeamController, getAllTeamsController, removeUserFromTeamController, updateTeamController } from '../controllers/team.controller.js'
+import { validate } from '../middlewares/validate.js'
+import { createTeamBodySchema, deleteTeamParamsSchema, deleteUserTeamParamsSchema, updateTeamBodySchema, updateTeamParamsSchema, updateUserTeamParamsSchema } from '../validators/team.validator.js'
+import { requireJson } from '../middlewares/requireJson.js'
 
 const router=express.Router()
 

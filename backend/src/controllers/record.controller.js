@@ -1,5 +1,5 @@
-import {  deleteRecord, getRecords, getTeamRecords, updateRecord } from "../services/record.service"
-import { getTeam } from "../services/team.service"
+import {  deleteRecord, getRecords, getTeamRecords, updateRecord } from "../services/record.service.js"
+import { getTeam } from "../services/team.service.js"
 
 
 

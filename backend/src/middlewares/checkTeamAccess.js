@@ -1,5 +1,5 @@
-import { checkRecord, getTeam } from "../services/team.service";
-import { getUser } from "../services/user.service";
+import { checkRecord, getTeam } from "../services/team.service.js";
+import { getUser } from "../services/user.service.js";
 
 export const checkTeamAccess= async(req,res,next)=>{
 

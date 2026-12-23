@@ -1,4 +1,4 @@
-import { prisma } from "../config/prisma"
+import { prisma } from "../config/prisma.js"
 
 export const getColumnByTableId=async(columnId,tableId)=>{
 const column = await prisma.column.findFirst({

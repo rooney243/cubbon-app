@@ -1,4 +1,4 @@
-import { addTeam, addUserToTeam, deleteTeam, getAllTeams, getTeam, removeUserFromTeam, updateTeam } from "../services/team.service"
+import { addTeam, addUserToTeam, deleteTeam, getAllTeams, getTeam, removeUserFromTeam, updateTeam } from "../services/team.service.js"
 
 export const getAllTeamsController=async(req,res)=>{
 

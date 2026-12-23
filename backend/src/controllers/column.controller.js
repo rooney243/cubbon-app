@@ -1,4 +1,4 @@
-import { addColumn, addColumnMapping, deleteColumn, deleteColumnMapping, getColumnMappings, updateColumn } from "../services/column.service"
+import { addColumn, addColumnMapping, deleteColumn, deleteColumnMapping, getColumnMappings, updateColumn } from "../services/column.service.js"
 
 export const addColumnController=async(req,res)=>{
 
@@ -126,4 +126,4 @@ export const getColumnMappingsController=async(req,res)=>{
 } 
 }
 
-export const getMappedColumnValuesController
+// export const getMappedColumnValuesController

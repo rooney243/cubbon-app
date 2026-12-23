@@ -1,4 +1,4 @@
-import {  getRecordByTableId } from "../services/record.service"
+import { getColumnByTableId } from "../services/column.service.js"
 
 export const checkColumnTableAccess=async(req,res,next)=>{
 

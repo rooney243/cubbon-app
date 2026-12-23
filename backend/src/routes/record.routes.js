@@ -1,16 +1,16 @@
 import express from 'express'
-import { checkTeamAccess } from '../middlewares/checkTeamAccess'
-import { checkTableAccess } from '../middlewares/checkTableAccess'
-import { requireAuth } from '../middlewares/requireAuth'
-import { addRecordController, deleteRecordController, getRecordsController, updateRecordController } from '../controllers/record.controller'
-import { checkRecordTableAccess } from '../middlewares/checkRecordTableAccess'
-import { validate } from '../middlewares/validate'
-import { deleteRecordParamsSchema, getRecordParamsSchema, updateRecordBodySchema, updateRecordParamsSchema } from '../validators/record.validator'
-import { requireJson } from '../middlewares/requireJson'
+import { checkTeamAccess } from '../middlewares/checkTeamAccess.js'
+import { checkTableAccess } from '../middlewares/checkTableAccess.js'
+import { requireAuth } from '../middlewares/requireAuth.js'
+import {  deleteRecordController, getRecordsController, updateRecordController } from '../controllers/record.controller.js'
+import { checkRecordTableAccess } from '../middlewares/checkRecordTableAccess.js'
+import { validate } from '../middlewares/validate.js'
+import { deleteRecordParamsSchema, getRecordParamsSchema, updateRecordBodySchema, updateRecordParamsSchema } from '../validators/record.validator.js'
+import { requireJson } from '../middlewares/requireJson.js'
 
 const router=express.Router()
 
-router.post('/:tableId',requireAuth,checkTableAccess,requireJson,addRecordController)
+// router.post('/:tableId',requireAuth,checkTableAccess,requireJson,addRecordController)
 
 router.get('/:tableId',requireAuth,checkTableAccess,validate({params:getRecordParamsSchema}),getRecordsController)
 

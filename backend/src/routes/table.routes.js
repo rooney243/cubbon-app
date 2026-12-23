@@ -4,6 +4,7 @@ import { requireRole } from "../middlewares/requireRole.js"
 import { addTableController, deleteTableByIdController, getMyTableController, getTableByIdController, getTablesController, updateTableController } from "../controllers/table.controller.js"
 import { createTableBodySchema, deleteTableParamsSchema, getTableParamsSchema, updateTableBodySchema, updateTableParamsSchema } from "../validators/table.validator.js"
 import { requireJson } from "../middlewares/requireJson.js"
+import { validate } from "../middlewares/validate.js"
 
 const router=express.Router()
 

@@ -1,11 +1,11 @@
 import express from'express'
-import { requireAuth } from '../middlewares/requireAuth'
-import { checkColumnTableAccess } from '../middlewares/checkColumnTableAccess'
-import { addColumnController, addColumnMappingController, deleteColumnController, deleteColumnMappingController, getColumnMappingsController, updateColumnController } from '../controllers/column.controller'
-import { requireRole } from '../middlewares/requireRole'
-import { validate } from '../middlewares/validate'
-import { createColumnBodySchema, createColumnMappingParamsSchema, createColumnParamsSchema, createColumnSchema, deleteColumnParamsSchema, getColumnParamsSchema, updateColumnBodySchema, updateColumnParamsSchema } from '../validators/column.validator'
-import { requireJson } from '../middlewares/requireJson'
+import { requireAuth } from '../middlewares/requireAuth.js'
+import { checkColumnTableAccess } from '../middlewares/checkColumnTableAccess.js'
+import { addColumnController, addColumnMappingController, deleteColumnController, deleteColumnMappingController, getColumnMappingsController, updateColumnController } from '../controllers/column.controller.js'
+import { requireRole } from '../middlewares/requireRole.js'
+import { validate } from '../middlewares/validate.js'
+import { createColumnBodySchema, createColumnMappingParamsSchema, createColumnParamsSchema, deleteColumnParamsSchema, getColumnParamsSchema, updateColumnBodySchema, updateColumnParamsSchema } from '../validators/column.validator.js'
+import { requireJson } from '../middlewares/requireJson.js'
 
 const router = express.Router()
 
