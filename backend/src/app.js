@@ -14,6 +14,7 @@ import recordRouter from './routes/record.routes.js'
 import columnRouter from './routes/column.routes.js'
 import teamRouter from './routes/team.router.js'
 import dashboardRouter from './routes/dashboard.routes.js'
+import userRouter from './routes/user.routes.js'
 import { authLimiter, apiLimiter } from "./middlewares/rateLimit.js";
 
 const app = express();
@@ -45,6 +46,8 @@ app.use('/api/record',recordRouter)
 app.use('/api/column',columnRouter)
 app.use('/api/team',teamRouter)
 app.use('/api/dashboard',dashboardRouter)
+app.use('/api/user',userRouter)
+
 // Routes will be added here later
 
 // Error Handling

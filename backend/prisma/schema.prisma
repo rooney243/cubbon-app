@@ -122,13 +122,15 @@ model Team {
 model Table {
   id          String   @id @default(cuid())
   name        String
-  description String
+  description String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
   isActive    Boolean  @default(false)
   teams       Team[]
   records     Record[]
   columns     Column[]
+
+  @@unique([name])
 }
 
 model Record {
@@ -145,43 +147,66 @@ model Record {
   @@index([tableId])
 }
 
+enum ColumnType {
+  TEXT
+  NUMBER
+  DATE
+  SELECT
+  BOOLEAN
+}
+
 model Column {
-  id             String               @id @default(cuid())
-  tableId        String
-  name           String
-  description    String
-  createdAt      DateTime             @default(now())
-  updatedAt      DateTime             @updatedAt
-  visibility     Boolean              @default(true)
-  table          Table                @relation(fields: [tableId], references: [id], onDelete: Cascade)
-  recordValues   RecordValue[]
-  sourceMappings ColumnValueMapping[] @relation("SourceColumn")
-  targetMappings ColumnValueMapping[] @relation("TargetColumn")
+  id           String         @id @default(cuid())
+  tableId      String
+  name         String
+  type         ColumnType     @default(TEXT)
+  position     Int            @default(0)
+  isRequired   Boolean        @default(false)
+  description  String
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  visibility   Boolean        @default(true)
+  table        Table          @relation(fields: [tableId], references: [id], onDelete: Cascade)
+  recordValues RecordValue[]
+  options      ColumnOption[]
 
   @@unique([tableId, name])
+  @@unique([tableId, position])
   @@index([tableId])
 }
 
+model ColumnOption {
+  id       String @id @default(cuid())
+  columnId String
+  value    String
+  label    String
+  position Int    @default(0)
+
+  column         Column               @relation(fields: [columnId], references: [id], onDelete: Cascade)
+  sourceMappings ColumnValueMapping[] @relation("SourceOption")
+  targetMappings ColumnValueMapping[] @relation("TargetOption")
+
+  @@unique([columnId, value])
+}
+
 model ColumnValueMapping {
-  id             String   @id @default(cuid())
-  sourceColumnId String
-  targetColumnId String
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  id             String @id @default(cuid())
+  sourceOptionId String
+  targetOptionId String
 
-  sourceColumn Column @relation("SourceColumn", fields: [sourceColumnId], references: [id], onDelete: Cascade)
-  targetColumn Column @relation("TargetColumn", fields: [targetColumnId], references: [id], onDelete: Cascade)
+  sourceOption ColumnOption @relation("SourceOption", fields: [sourceOptionId], references: [id], onDelete: Cascade)
+  targetOption ColumnOption @relation("TargetOption", fields: [targetOptionId], references: [id], onDelete: Cascade)
 
-  @@unique([sourceColumnId, targetColumnId])
-  @@index([sourceColumnId])
-  @@index([targetColumnId])
+  @@unique([sourceOptionId, targetOptionId])
+  @@index([targetOptionId])
+  @@index([sourceOptionId])
 }
 
 model RecordValue {
   id        String   @id @default(cuid())
   recordId  String
   columnId  String
-  value     String
+  value     String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 

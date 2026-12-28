@@ -24,12 +24,18 @@ const column = await prisma.column.findFirst({
 }
 export const addColumn=async(data)=>{
 
-    const {tableId, description,name}=data
+    const {tableId, description,isRequired ,type,visibility,name,}=data
+
+    const position=await getColumnPosition(tableId)
 
     const column=await prisma.column.create({
         data:{
             name,
             description,
+            isRequired,
+            visibility,
+            position,
+            type,
             table:{
                 connect:{
                     id:tableId
@@ -40,6 +46,16 @@ export const addColumn=async(data)=>{
 
     return column
 }
+
+export const getColumnPosition = async (tableId) => {
+  const { _max } = await prisma.column.aggregate({
+    where: { tableId },
+    _max: { position: true },
+  });
+
+  return (_max.position ?? -1) + 1;
+};
+
 
 export const updateColumn=async(data)=>{
         const {columnId,...updatedData}=data

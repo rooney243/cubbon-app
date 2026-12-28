@@ -1,4 +1,4 @@
-import { addTeam, addUserToTeam, deleteTeam, getAllTeams, getTeam, removeUserFromTeam, updateTeam } from "../services/team.service.js"
+import { addTeam, addUserToTeam, deleteTeam, getAllTeams, getTeam, getTeamById, removeUserFromTeam, updateTeam } from "../services/team.service.js"
 
 export const getAllTeamsController=async(req,res)=>{
 
@@ -131,3 +131,17 @@ export const removeUserFromTeamController=async(req,res)=>{
     }
 }
 
+export const getTeamByIdController=async(req,res)=>{
+    const {teamId}=req.params
+    try{
+        const team=await getTeamById(teamId)
+  
+        return res.status(200).json({message:"get Team Successfully",team})
+
+    }
+    catch(error)
+    {
+                return res.status(500).json({message:"Internal Server Error"})
+
+    }
+}

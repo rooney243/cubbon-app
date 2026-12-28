@@ -1,5 +1,37 @@
 import { prisma } from "../config/prisma.js"
 
+export const getTeamById=async(teamId)=>{
+    return await prisma.team.findFirst({
+        where:{
+            id:teamId
+        },
+        select:{
+            id:true,
+            name:true,
+            code:true,
+            createdAt:true,
+            _count:{
+                select:{
+                    users:true,
+                    records:true,
+                }
+            },
+            users:{
+                select:{
+                    id:true,
+                    image:true,
+                    name:true,
+                    banned:true,
+                    banExpires:true,
+                    banReason:true,
+                    role:true,
+                    email:true,
+                }
+            }
+        }
+    })
+}
+
 export const getTeam=async(userId)=>{
 
     const team=await prisma.team.findFirst({
@@ -19,11 +51,41 @@ export const getTeam=async(userId)=>{
 
 export const getAllTeams=async()=>{
 
-    const teams=  await prisma.team.findMany()
+    const teams=  await prisma.team.findMany({
+        select:{
+            id:true,
+            name:true,
+            _count:{
+                select:{
+                    users:true,
+                },
+            },
+            code:true,
+           users:{
+            select:{
+                image:true,
+                name:true,
+                id:true
+            }
+           } 
+
+        }
+    })
 
     return teams
 
 }
+
+export const getTeamsForFilter = async () => {
+  return await prisma.team.findMany({
+    select: {
+      id: true,
+      name: true,
+      code: true,
+    },
+  })
+}
+
 
 export const deleteTeam=async(teamId)=>{
 

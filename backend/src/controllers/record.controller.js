@@ -1,8 +1,30 @@
-import {  deleteRecord, getRecords, getTeamRecords, updateRecord } from "../services/record.service.js"
+import {  addRecord, deleteRecord, getRecords, getTeamRecords, updateRecord } from "../services/record.service.js"
 import { getTeam } from "../services/team.service.js"
 
 
+export const addRecordController=async(req,res)=>{
+    const { tableId }=req.params
+    const {values}=req.body
+    const user=req.user
+    
+    try{
 
+    const team=await getTeam(user.id)
+    
+    if (!team && user.role !== 'admin') {
+        return res.status(403).json({
+            message: 'You are not assigned to a team'
+        });
+        }
+        const record =await addRecord({tableId, teamId:team?.id , values})
+
+        return res.status(201).json({message:'record created successfully'})
+    }catch(error){
+        
+            return res.status(500).json({message:"Internal Server Error"})
+
+    }
+}
 
 export const getRecordsController=async(req,res)=>{
 
@@ -24,6 +46,7 @@ try{
     }
 
     const records=await getTeamRecords(tableId,team.id)
+
 
     return res.status(200).json({records})
 

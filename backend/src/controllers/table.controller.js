@@ -24,6 +24,7 @@ export const getTableByIdController=async(req,res)=>{
             return res.status(404).json({message:"no table is found"})
         }
 
+
         res.status(200).json(table)
     }
     catch(error){

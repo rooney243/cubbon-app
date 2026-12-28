@@ -4,14 +4,54 @@ export const getTableById=async(tableId)=>{
 
    const table =await prisma.table.findFirst({
     where:{
-        id:tableId
+       id:tableId 
     },
-    include:{
-        columns:true,
+    select:{
+        _count: {
+  select: {
+    teams: true,
+    records: true,
+    columns: true,
+  }
+},
+        id:true,
+        name:true,        
+        columns:{
+            orderBy: {
+                    position: "asc"
+                },
+            select:{
+                id:true,
+                description:true,
+                position:true,
+                visibility:true,
+                name:true,
+                type:true,
+            },
+        },
         records:{
-            include:{
-                recordValues:true
-            }
+            select:{
+                id:true,
+                team:{
+                    select:{
+                        id:true,
+                        name:true,
+                        code:true
+                    }
+                },
+                recordValues:{
+                    select:{
+                        id:true,
+                        value:true,
+                        columnId:true,
+                        recordId:true
+
+                    },
+                }
+            },
+            orderBy: {
+  createdAt: "desc"
+}
         }
         
     }
@@ -23,7 +63,21 @@ export const getTableById=async(tableId)=>{
 
 export const getTables=async()=>{
     
-    const tables =await prisma.table.findMany()
+    const tables =await prisma.table.findMany({
+        select:{
+            _count:{
+                select:{
+                    records:true,
+                }
+            },
+            name:true,
+            id:true,
+            description:true,
+            isActive:true,
+            createdAt:true,
+            updatedAt:true,
+        }
+    })
     
     return tables
 }
@@ -73,39 +127,66 @@ export const updateTableById=async(data)=>{
 
 
 export const getMyTable=async(teamId)=>{
-    const table=await prisma.table.findFirst({
-        where:{
-            isActive:true,
-            teams:{
-                some:{
-                    id:teamId
-                }
+  
+     const table =await prisma.table.findFirst({
+    where:{
+        isActive:true,
+        teams:{
+            some:{
+                id:teamId
             }
-        },
-        include:{
-            columns:{
-                where:{
-                    visibility:true
-                }
-            },
-            records:{
-                where:{
-                    teamId
+        }
+    },
+    select:{
+        id:true,
+        name:true,
+        columns:{
+            orderBy: {
+                    position: "asc"
                 },
-                include:{
-                    recordValues:{
-                        where:{
-                            column:{
-                                visibility:true
-                            }
+            select:{
+                id:true,
+                description:true,
+                name:true,
+                type:true,
+                
+            },
+             where:{
+                        visibility:true
+                    }
+        },
+        records:{
+            select:{
+                id:true,
+                teamId:true,
+                recordValues:{
+                    select:{
+                        id:true,
+                        value:true,
+                        columnId:true,
+                        recordId:true
+
+                    },
+                    where:{
+                        column:{
+                            visibility:true
                         }
                     }
                 }
+            },
+            where:{
+                teamId,
 
-            }
+            },
+            orderBy: {
+  createdAt: "desc"
+}
         }
-    })
-    return table
+        
+    }
+   })
+
+   return table
 }
 
 

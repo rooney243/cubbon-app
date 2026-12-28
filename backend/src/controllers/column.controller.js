@@ -2,11 +2,12 @@ import { addColumn, addColumnMapping, deleteColumn, deleteColumnMapping, getColu
 
 export const addColumnController=async(req,res)=>{
 
-    const {name,description}=req.body
+    const columnData=req.body
     const {tableId}=req.params
     try{
 
-    await addColumn({name,description,tableId})
+
+    await addColumn({...columnData,tableId})
 
     return res.status(201).json({message:"column created sucessfuly"})
 

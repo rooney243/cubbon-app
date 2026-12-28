@@ -1,4 +1,5 @@
 import { prisma } from "../config/prisma.js"
+import { getTeam } from "./team.service.js"
 
 export const getRecords=async(tableId)=>{
     const records=await prisma.record.findMany({
@@ -29,6 +30,7 @@ export const addRecord=async(data)=>{
     if (!Array.isArray(values) || values.length === 0) {
         throw new Error("values must be a non-empty array")
     }
+console.log(values);
 
     const columnIds = values.map(item => item.columnId)
 
@@ -47,25 +49,37 @@ export const addRecord=async(data)=>{
         throw new Error("Some columns do not belong to this table")
     }
 
-    const record=await prisma.record.create({
-        data:{
-            recordValues:{
-                create:[...values]
-            },
-            team:{
-                connect:{
-                    id:teamId
-                }
-            },
-            table:{
-                connect:{
-                    id:tableId
-                }
-            }
-        }
-    })
+    console.log('************');
+    
+console.log(values);
+try {
+  const record = await prisma.record.create({
+    data: {
+      recordValues: {
+        create: values.map(({ columnId, value }) => ({
+          value,
+          column: {
+            connect: { id: columnId }
+          }
+        }))
+      },
+      team: teamId &&{
+        connect: { id: teamId }
+      },
+      table: {
+        connect: { id: tableId }
+      }
+    }
+  });
 
-    return record
+  return record;
+} catch (error) {
+  console.error("CREATE RECORD ERROR:", error);
+  console.error("ERROR CODE:", error.code);
+  console.error("ERROR META:", error.meta);
+
+  throw error;
+}
 }
 
 export const updateRecord=async(data)=>{
@@ -127,10 +141,38 @@ export const getRecordsCount=async()=>{
 
 export const getRecentRecords=async()=>{
 return prisma.record.findMany({
-take:3,
-orderBy:{
-    createdAt:'desc'
-}
+    take: 3,
+    orderBy: {
+      createdAt: 'desc'
+    },
+    select: {
+        id:true,
+     table:{
+        select:{
+            id:true,
+            name:true,
 
-})
-}
+        }
+     },
+     createdAt:true,
+     recordValues:{
+        select:{
+            value:true,
+            column:{
+                select:{
+                    id:true,
+                    name:true,
+                    description:true
+                }
+            }
+        }
+     },
+      team: {
+        select: {
+            id:true,
+            code:true,
+          name: true
+        }
+      }
+    }
+  })}

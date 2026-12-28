@@ -3,7 +3,7 @@ import { rateLimit } from "express-rate-limit";
 // حماية مسارات المصادقة
 export const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  limit: 20,
+  limit: 200,
   standardHeaders: "draft-8",
   legacyHeaders: false,
   message: {

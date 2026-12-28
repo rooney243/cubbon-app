@@ -29,5 +29,7 @@ export const updateRecordBodySchema = z.strictObject({
 
 // Delete Record
 export const deleteRecordParamsSchema = z.strictObject({
-    recordId : z.string().trim().min(1)
+    recordId : z.string().trim().min(1),
+    tableId : z.string().trim().min(1)
+
 });

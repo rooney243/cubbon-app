@@ -4,7 +4,7 @@ import { z } from "zod";
 export const createTeamBodySchema = z.strictObject({
     name: z.string().trim().min(1).max(100),
     code: z.string().trim().min(1).max(50),
-    tableId: z.string().trim().min(1)
+    // tableId: z.string().trim().min(1)
 });
 
 // Update Team
@@ -16,7 +16,7 @@ export const updateTeamParamsSchema = z.strictObject({
 export const updateTeamBodySchema = z.strictObject({
     name: z.string().trim().min(1).max(100).optional(),
     code: z.string().trim().min(1).max(50).optional(),
-    tableId: z.string().trim().min(1)
+    tableId: z.string().trim().min(1).optional()
 }).refine(data => Object.keys(data).length > 0, {
     message: "At least one field is required"
 });
