@@ -9,7 +9,7 @@ const UserProfile = async ({ id }: { id: string }) => {
 const cookieStore = await cookies()
 
 
-const res = await fetch(`http://localhost:5000/api/user/${id}`, {
+const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/user/${id}`, {
   headers: {
     Cookie: cookieStore.toString(),
     },

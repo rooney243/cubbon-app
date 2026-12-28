@@ -33,7 +33,7 @@ export default function DeleteDialog({
   const [loading, setLoading] = useState(false)
 
 async function onConfirm(id: string) {
-  const res = await fetch(`http://localhost:5000/api/table/${id}`, {
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/table/${id}`, {
     method: "DELETE",
        
   credentials: "include",    

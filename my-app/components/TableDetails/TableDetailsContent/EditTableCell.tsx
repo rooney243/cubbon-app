@@ -50,7 +50,7 @@ const saveValue = async (data: EditForm) => {
 
   try {
     const res = await fetch(
-      `http://localhost:5000/api/record/${recordId}/column/${columnId}`,
+      `${process.env.NEXT_PUBLIC_API_URL}/api/record/${recordId}/column/${columnId}`,
       {
         method: "PUT",
         credentials: "include",

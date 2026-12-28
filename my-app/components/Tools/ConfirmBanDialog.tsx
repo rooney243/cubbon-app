@@ -40,7 +40,7 @@ async function handleConfirm() {
     const endpoint = banned ? "unban" : "ban"
 
     const res = await fetch(
-      `http://localhost:5000/api/user/${id}/${endpoint}`,
+      `${process.env.NEXT_PUBLIC_API_URL}/api/user/${id}/${endpoint}`,
       {
         method: "PATCH",
         credentials: "include",

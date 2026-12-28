@@ -7,7 +7,7 @@ const Dashboard = async() => {
   const cookieStore = await cookies();
   const cookieHeader = cookieStore.toString();
   
-const response = await fetch("http://localhost:5000/api/dashboard", {
+const response = await fetch("${process.env.NEXT_PUBLIC_API_URL}/api/dashboard", {
   method: "GET",
   headers: {
     Cookie: cookieHeader,

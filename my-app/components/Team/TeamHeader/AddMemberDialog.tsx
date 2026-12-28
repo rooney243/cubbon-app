@@ -68,7 +68,7 @@ useEffect(() => {
 
     try {
       const res = await fetch(
-        `http://localhost:5000/api/team/${teamId}/members/${userId}`,
+        `${process.env.NEXT_PUBLIC_API_URL}/api/team/${teamId}/members/${userId}`,
         {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },

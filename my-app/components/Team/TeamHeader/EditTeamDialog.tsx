@@ -25,7 +25,7 @@ export default function EditTeamDialog({ teamId, name }: Props) {
     setLoading(true)
 
     try {
-      const res = await fetch(`http://localhost:5000/api/team/${teamId}`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/team/${teamId}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',

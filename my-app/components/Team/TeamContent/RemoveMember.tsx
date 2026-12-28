@@ -37,7 +37,7 @@ export default function RemoveMember({
       setLoading(true)
 
       const res = await fetch(
-        `http://localhost:5000/api/team/members/${userId}`,
+        `${process.env.NEXT_PUBLIC_API_URL}/api/team/members/${userId}`,
         {
           method: "DELETE",
           credentials: "include",

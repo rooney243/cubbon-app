@@ -49,7 +49,7 @@ const EditTableDialog = ({ id, initialValues }: Props) => {
 
  const onSubmit = async (values: EditTableValues) => {
   try {
-    const response = await fetch(`http://localhost:5000/api/table/${id}`, {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/table/${id}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",

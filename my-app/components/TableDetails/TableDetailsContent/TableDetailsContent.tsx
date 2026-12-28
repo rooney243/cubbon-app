@@ -58,7 +58,7 @@ export default function TableDetailsContent({tableId}:{tableId:string}) {
 
       try {
         // const data = await getTodos(page, sortOrder)
-        const res=await fetch(`http://localhost:5000/api/table/${tableId}`, {
+        const res=await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/table/${tableId}`, {
           credentials: 'include',
           signal: controller.signal,
         })

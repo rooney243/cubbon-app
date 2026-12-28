@@ -68,7 +68,7 @@ const FormEmbeddedColumnAdd = ({
       setLoading(true)
       setError("")
 
-      const res = await fetch(`http://localhost:5000/api/column/${tableId}`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/column/${tableId}`, {
         method: "POST",
         credentials: "include",
         headers: {

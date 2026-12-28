@@ -91,7 +91,7 @@ const FormEmbeddedColumnEdit = ({
       }
 
       const res = await fetch(
-        `http://localhost:5000/api/column/${column.id}/table/${tableId}`,
+        `${process.env.NEXT_PUBLIC_API_URL}/api/column/${column.id}/table/${tableId}`,
         {
           method: "PUT",
           credentials: "include",

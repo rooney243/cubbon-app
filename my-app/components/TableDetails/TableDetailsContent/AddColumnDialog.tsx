@@ -65,7 +65,7 @@
 //       setLoading(true)
 //       setError("")
 
-//       const res = await fetch("http://localhost:5000/api/column", {
+//       const res = await fetch("${process.env.NEXT_PUBLIC_API_URL}/api/column", {
 //         method: "POST",
 //         credentials: "include",
 //         headers: {

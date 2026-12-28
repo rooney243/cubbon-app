@@ -47,7 +47,7 @@ const CreateTeamDialog = () => {
 
   const onSubmit = async (values: CreateTeamValues) => {
     try {
-      const response = await fetch("http://localhost:5000/api/team", {
+      const response = await fetch("${process.env.NEXT_PUBLIC_API_URL}/api/team", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

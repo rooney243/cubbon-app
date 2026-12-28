@@ -70,7 +70,7 @@ const team=searchParams.get('team') ?? ''
         })
 
         const res = await fetch(
-          `http://localhost:5000/api/user?${params}`,
+          `${process.env.NEXT_PUBLIC_API_URL}/api/user?${params}`,
           {
             credentials: 'include',
             // signal: controller.signal,

@@ -39,7 +39,7 @@ export default function ChangeRoleDialog({
       setLoading(true)
 
       const res = await fetch(
-        `http://localhost:5000/api/user/${id}/role`,
+        `${process.env.NEXT_PUBLIC_API_URL}/api/user/${id}/role`,
         {
           method: "PATCH",
           credentials: "include",

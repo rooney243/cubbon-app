@@ -6,7 +6,7 @@ import { cookies } from 'next/headers';
 const Team = async({teamId}:{teamId:string}) => {
   console.log(teamId);
   const cookieStore=await cookies()
- const  res=await fetch(`http://localhost:5000/api/team/${teamId}`, {
+ const  res=await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/team/${teamId}`, {
   headers: {
     Cookie: cookieStore.toString(),
     },
