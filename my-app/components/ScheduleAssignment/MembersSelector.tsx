@@ -56,7 +56,7 @@ return (
           render={
             <Button
               variant="outline"
-              className="h-10 w-full justify-between sm:w-auto sm:min-w-[180px]"
+              className="h-10 w-full justify-between sm:w-auto sm:min-w-[180px/]"
             >
               <span>
                 {selected.length === 0
@@ -70,11 +70,11 @@ return (
 
         <PopoverContent
           align="end"
-          className="w-[var(--radix-popover-trigger-width)] min-w-[280px] p-0 sm:w-[320px]"
+          className="w-[var(--radix-popover-trigger-width)/] min-w-[280px/] p-0 sm:w-[320px]"
         >
           <Command>
             <CommandInput placeholder="Search members..." />
-            <CommandList className="max-h-[220px] overflow-y-auto overscroll-contain">
+            <CommandList className="max-h-[220px/] overflow-y-auto overscroll-contain">
               <CommandEmpty>No members found.</CommandEmpty>
 
               {teams.map((team) => {
@@ -122,7 +122,7 @@ return (
                 variant="secondary"
                 className="max-w-full gap-1.5 rounded-md px-2.5 py-1.5 font-normal"
               >
-                <span className="max-w-[180px] truncate">{team.name}</span>
+                <span className="max-w-[180px/] truncate">{team.name}</span>
                 <button
                   type="button"
                   onClick={() => toggleTeam(team.id)}

@@ -9,6 +9,7 @@ import {
   Table,
   Users,
   Table2,
+  CalendarClock,
 } from "lucide-react"
 
 import {
@@ -29,6 +30,7 @@ const adminItems = [
   { title: "Dashboard", url: "/dashboard", icon: Home },
   { title: "My Tables", url: "/tables", icon: Table },
   { title: "Team & Users", url: "/team-and-users", icon: Users },
+  {title:"Schedule Assignment",url:'schedule-assignment',  icon: CalendarClock},
   { title: "Profile", url: "/profile", icon: User },
   { title: "Settings", url: "/settings", icon: Settings },
 ]

@@ -1,6 +1,7 @@
 
 import MembersSelector from "./MembersSelector"
 import TableSelector from "./TableSelector"
+    import { Suspense } from "react"
 
 export default function GeneralSection() {
 
@@ -16,7 +17,9 @@ export default function GeneralSection() {
 
       <div className="overflow-hidden rounded-xl border">
         {/* Schedule Name */}
-        <TableSelector schedules={ [
+    
+<Suspense fallback={<div>Loading...</div>}>
+<TableSelector schedules={ [
   {
     id: "sch_001",
     name: "Morning Shift",
@@ -58,6 +61,8 @@ export default function GeneralSection() {
     name: "Administrative Shift",
   },
 ]}/>
+</Suspense>
+        
         {/* Team Assignment */}
         <div className="border-t p-4">
           <MembersSelector />
