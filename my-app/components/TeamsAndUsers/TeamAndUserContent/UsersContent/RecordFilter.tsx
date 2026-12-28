@@ -43,7 +43,7 @@ router.replace(query ? `${pathname}?${query}` : pathname)
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>
-          {items.map((item) => (
+          {items?.map((item) => (
             <SelectItem key={item.value} value={item.value}>
               {item.label}
             </SelectItem>

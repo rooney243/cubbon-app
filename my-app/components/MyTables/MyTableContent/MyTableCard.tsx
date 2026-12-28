@@ -5,26 +5,29 @@ import { Badge } from "@/components/ui/badge"
 import {
   Table2,
   ArrowRight,
-  Pencil,
-  Trash2,
+
   Clock,
 } from "lucide-react"
 import { useRouter } from "next/navigation"
+import DeleteDialog from "@/components/Tools/DeleteDialog"
+import EditTableDialog from "./EditTableDialog"
 
 interface MyTableCardProps {
   id: string
-  title: string
+  name: string
   records: number
-  department: string
+  description: string
   lastUpdated: string
   status: "Active" | "Completed" | "Archived"
 }
 
+
+
 const MyTableCard = ({
   id,
-  title,
+  name,
   records,
-  department,
+  description,
   lastUpdated,
   status,
 }: MyTableCardProps) => {
@@ -45,10 +48,10 @@ const MyTableCard = ({
           </div>
 
           <div className="min-w-0">
-            <h3 className="truncate font-semibold">{title}</h3>
+            <h3 className="truncate font-semibold">{name}</h3>
 
             <p className="mt-1 text-sm text-muted-foreground">
-              {records} Records <span className="mx-1">·</span> {department}
+              {records} Records <span className="mx-1">·</span> {description}
             </p>
 
             <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
@@ -77,15 +80,11 @@ const MyTableCard = ({
         </Button>
 
         <div className="grid grid-cols-2 gap-2">
-          <Button variant="outline" size="sm">
-            <Pencil className="size-4" />
-            Edit
-          </Button>
-
-          <Button variant="outline" size="sm">
-            <Trash2 className="size-4 text-destructive" />
-            Delete
-          </Button>
+          
+         <EditTableDialog id={id} initialValues={{name,description}} />
+          
+          
+          <DeleteDialog id={id}  />
         </div>
       </div>
     </div>

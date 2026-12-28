@@ -1,3 +1,5 @@
+"use client"
+
 import {
   Table,
   TableBody,
@@ -6,38 +8,105 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-
 import { Skeleton } from "@/components/ui/skeleton"
-
-import {
-  EditableCell,
-  Todo,
-  TodoField,
-  todoFields,
-  todoLabels,
-} from "./EditTableCell"
-
-import { authClient } from "@/lib/auth-client"
-import AlertDeleteDialog from "./AlertDeleteDialog"
 import { Button } from "@/components/ui/button"
+import { toast } from "sonner"
+import { authClient } from "@/lib/auth-client"
 
-type Props = {
-  todos: Todo[]
-  loading: boolean
-  onUpdate: (id: string, field: TodoField, value: string) => Promise<void>
-  onDelete: (id: string) => Promise<void>
+import { EditableCell } from "./EditTableCell"
+import AlertDeleteDialog from "./AlertDeleteDialog"
+import ViewDetailsDialog from "./ViewDetailsDialog"
+
+type Column = {
+  id: string
+  name: string
+  description: string | null
+  type: string
+  visibility: boolean
+  position?: number
 }
 
-export default function TableDetails({
-  todos,
-  loading,
-  onUpdate,
-  onDelete,
-}: Props) {
+type RecordValue = {
+  id: string
+  value: string
+  columnId: string
+  recordId: string
+}
+
+type Record = {
+  id: string
+  teamId: string
+  team?: {
+    id: string
+    name: string
+    code: string
+  }
+  recordValues: RecordValue[]
+}
+
+type TableData = {
+  id: string
+  name: string
+  columns: Column[]
+  records: Record[]
+}
+
+type Props = {
+  table: TableData | null
+  loading: boolean
+}
+
+export default function TableDetails({ table, loading }: Props) {
   const { data: session } = authClient.useSession()
   const isAdmin = session?.user.role === "admin"
-  const columnCount = todoFields.length + 1
 
+  // const [records, setRecords] = useState<Record[]>(table?.records )
+
+  const columns = table?.columns ?? []
+  const columnCount = columns.length + (isAdmin ? 2 : 1)
+
+  
+  const deleteRecord = async (recordId: string) => {
+    try {
+      const res = await fetch(
+        `http://localhost:5000/api/record/${recordId}/table/${table?.id}`,
+        {
+          method: "DELETE",
+          credentials: "include",
+        }
+      )
+
+      if (!res.ok) throw new Error()
+
+
+      toast.success("Record deleted")
+    } catch {
+      toast.error("Failed to delete record")
+      throw new Error("Delete failed")
+    }
+  }
+
+const getValue = (record: Record, columnId: string) => {
+  console.log('record');
+  console.log(record);
+  
+  const valuesMap = new Map(
+    record.recordValues.map((item) => [
+      item.columnId,
+      item.value,
+    ])
+  )
+
+  return valuesMap.get(columnId) ?? ""
+}
+
+  if (!loading && columns.length === 0) {
+  return (
+    <div className="py-10 text-center text-sm text-muted-foreground">
+      This table has no columns yet.
+    </div>
+  )
+}
   return (
     <>
       {/* Desktop */}
@@ -45,15 +114,17 @@ export default function TableDetails({
         <Table>
           <TableHeader>
             <TableRow>
-              {todoFields.map((field) => (
-                <TableHead key={field}>
-                  {todoLabels[field]}
+              {columns.map((column) => (
+                <TableHead key={column.id}>
+                  {column.name}
                 </TableHead>
               ))}
 
-              <TableHead className="w-12">
-                <span className="sr-only">Actions</span>
-              </TableHead>
+              {isAdmin && (
+                <TableHead className="w-12">
+                  Actions
+                </TableHead>
+              )}
             </TableRow>
           </TableHeader>
 
@@ -61,46 +132,43 @@ export default function TableDetails({
             {loading ? (
               Array.from({ length: 5 }).map((_, index) => (
                 <TableRow key={index}>
-                  {Array.from({ length: columnCount }).map((_, cellIndex) => (
-                    <TableCell key={cellIndex}>
+                  {Array.from({ length: columnCount }).map((_, i) => (
+                    <TableCell key={i}>
                       <Skeleton className="h-5 w-24" />
                     </TableCell>
                   ))}
                 </TableRow>
               ))
-            ) : todos?.length === 0 ? (
+            ) : table?.records.length === 0 ? (
               <TableRow>
                 <TableCell
                   colSpan={columnCount}
                   className="h-24 text-center text-muted-foreground"
                 >
-                  No todos found.
+                  No records found.
                 </TableCell>
               </TableRow>
             ) : (
-              todos.map((todo) => (
-                <TableRow key={todo.id}>
-                  {todoFields.map((field) => (
-                    <TableCell key={field}>
+              table?.records.map((record) => (
+                <TableRow key={record.id}>
+                  {columns.map((column) => (
+                    <TableCell key={column.id}>
                       <EditableCell
-                        value={
-                          field === "team"
-                            ? todo.team?.name
-                            : todo[field]
-                        }
-                        field={field}
-                        onSave={(value) =>
-                          onUpdate(todo.id, field, value)
-                        }
-                      />
+  value={getValue(record, column.id)}
+  columnName={column.name}
+  recordId={record.id}
+  columnId={column.id}
+/>
                     </TableCell>
                   ))}
 
-                  <TableCell>
-                    <AlertDeleteDialog
-                      onDelete={() => onDelete(todo.id)}
-                    />
-                  </TableCell>
+                  {isAdmin && (
+                    <TableCell>
+                      <AlertDeleteDialog
+                        onDelete={() => deleteRecord(record.id)}
+                      />
+                    </TableCell>
+                  )}
                 </TableRow>
               ))
             )}
@@ -108,41 +176,53 @@ export default function TableDetails({
         </Table>
       </div>
 
-{/* Mobile */}
-<div className="space-y-1.5 sm:hidden">
-  {todos.map((todo) => (
-    <div key={todo.id} className="rounded-md border p-2.5">
-      <div className="flex flex-wrap gap-x-2 gap-y-0.5 text-[11px] text-muted-foreground">
-        <span>Zone: {todo.zone}</span>
-        <span>Feeder: {todo.feeder}</span>
-        <span>TR-ID: {todo.trid}</span>
-      </div>
+      {/* Mobile */}
+      <div className="space-y-1.5 sm:hidden">
+        {loading ? (
+          Array.from({ length: 3 }).map((_, index) => (
+            <div key={index} className="rounded-md border p-3 space-y-3">
+              <Skeleton className="h-5 w-32" />
+              <Skeleton className="h-5 w-full" />
+              <Skeleton className="h-5 w-3/4" />
+            </div>
+          ))
+        ) : table?.records.length === 0 ? (
+          <p className="py-8 text-center text-sm text-muted-foreground">
+            No records found.
+          </p>
+        ) : (
+          table?.records.map((record) => (
+            <div key={record.id} className="rounded-md border p-2.5">
+              <div className="space-y-2">
+                {columns.map((column) => (
+                  <div key={column.id} className="text-sm">
+                    <div className="text-xs text-muted-foreground">
+                      {column.name}
+                    </div>
 
-      <div className=" text-sm">
-        <EditableCell
-          value={todo.startPoint}
-          field="startPoint"
-          onSave={(value) => onUpdate(todo.id, "startPoint", value)}
-        />
-      </div>
+                   <EditableCell
+  value={getValue(record, column.id)}
+  columnName={column.name}
+  recordId={record.id}
+  columnId={column.id}
+/>
+                  </div>
+                ))}
+              </div>
 
-      <div className="text-sm text-muted-foreground">
-        <EditableCell
-          value={todo.describe}
-          field="describe"
-          onSave={(value) => onUpdate(todo.id, "describe", value)}
-        />
+              {isAdmin && (
+                <div className="flex items-center border-t pt-2 mt-2">
+                  <ViewDetailsDialog record={record} columns={columns} />
+                  <AlertDeleteDialog
+                    onDelete={() => deleteRecord(record.id)}
+                  />
+                </div>
+              )}
+            </div>
+          ))
+        )}
       </div>
-
-      <div className=" flex items-center  border-t pt-2">
-        <Button variant="outline" size="sm" className=" flex-1 ">
-          View Details
-        </Button>
-
-        <AlertDeleteDialog onDelete={() => onDelete(todo.id)} />
-      </div>
-    </div>
-  ))}
-</div>    </>
+    </>
   )
 }
+

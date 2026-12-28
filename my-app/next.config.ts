@@ -9,7 +9,8 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/api/:path*",
-        destination: "https://cubbon-app.onrender.com/api/:path*",
+        // destination: "https://cubbon-app.onrender.com/api/:path*",
+destination: "http://localhost:5000/api/:path*",
       },
     ];
   },

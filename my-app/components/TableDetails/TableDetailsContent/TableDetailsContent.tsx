@@ -4,52 +4,73 @@ import { useEffect, useState } from "react"
 import { toast } from "sonner"
 
 
- type Todo = {
+type Column = {
   id: string
-  zone: string
-  feeder: string
-  startPoint:string
-  smid: string
-  enclouser:string
-  trid: string
-  describe: string
-  team?:{
-    name: string
-    id: string
-    code:string
-  }
+  name: string
+  description: string | null
+  type: string
+  visibility: boolean
+  position?: number
 }
 
- type TodoField = Exclude<keyof Todo, "id">
+type RecordValue = {
+  id: string
+  value: string
+  columnId: string
+  recordId: string
+}
 
-import {
-  getTodos,
-  updateTodo,
-  deleteTodo,
-} from "./services/TableServices"
+type TableRecord = {
+  id: string
+  teamId: string
+  team?: {
+    id: string
+    name: string
+    code: string
+  }
+  recordValues: RecordValue[]
+}
+
+type TableData = {
+  id: string
+  name: string
+  columns: Column[]
+  records: TableRecord[]
+}
+
 import TableToolbar from "./TableToolbar"
 import TablePagination from "./TablePagination"
 import TableDetails from "./TableDetails"
 
-export default function TableDetailsContent() {
-  const [todos, setTodos] = useState<Todo[]>([])
+export default function TableDetailsContent({tableId}:{tableId:string}) {
+  const [tableData, setTableData] = useState<TableData | null>(null)
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState("")
   const [page, setPage] = useState(1)
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc")
   const [totalPages, setTotalPages] = useState(1)
-
   // Fetch todos
   useEffect(() => {
+    const controller = new AbortController()
+
     async function loadTodos() {
       setLoading(true)
 
       try {
-        const data = await getTodos(page, sortOrder)
+        // const data = await getTodos(page, sortOrder)
+        const res=await fetch(`http://localhost:5000/api/table/${tableId}`, {
+          credentials: 'include',
+          signal: controller.signal,
+        })
 
 
-        setTodos(data.data.todos)
-        setTotalPages(data?.data?.todos?.pagination?.totalPages)
+        const data=await res.json()
+        console.log(data);
+        
+        setTableData(data)
+        console.log(tableData);
+        
+        // setTotalPages(data?.data?.todos?.pagination?.totalPages)
       } catch (error) {
         toast.error(
           error instanceof Error ? error.message : "Failed to load todos"
@@ -63,49 +84,12 @@ export default function TableDetailsContent() {
   }, [page, sortOrder])
 
 
-  // Update todo
-  async function handleUpdate(
-    id: string,
-    field: TodoField,
-    value: string
-  ) {
-    try {
-      await updateTodo(id, field, value)
-
-      setTodos((current) =>
-        current.map((todo) =>
-          todo.id === id ? { ...todo, [field]: value } : todo
-        )
-      )
-
-      toast.success("Todo updated")
-    } catch (error) {
-      toast.error(
-        error instanceof Error ? error.message : "Failed to update todo"
-      )
-      throw error
-    }
-  }
-
-  // Delete todo
-  async function handleDelete(id: string) {
-    try {
-      await deleteTodo(id)
-
-      setTodos((current) => current.filter((todo) => todo.id !== id))
-
-      toast.success("Todo deleted")
-    } catch (error) {
-      toast.error(
-        error instanceof Error ? error.message : "Failed to delete todo"
-      )
-      throw error
-    }
-  }
 
   return (
     <div className="space-y-6">
       <TableToolbar
+
+        columns={tableData?.columns ?? []}
         search={search}
         onSearch={(value) => {
           setSearch(value)
@@ -119,11 +103,10 @@ export default function TableDetailsContent() {
         }
       />
 
-      <TableDetails
-        todos={todos}
-        loading={loading}
-        onUpdate={handleUpdate}
-        onDelete={handleDelete}
+      <TableDetails 
+      
+      table={tableData}
+      loading={loading}
       />
 
       <TablePagination

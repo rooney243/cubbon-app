@@ -1,15 +1,15 @@
 import TableDetailHeader from './TableDetailHeader/TableDetailHeader'
 import TableDetailsContent from './TableDetailsContent/TableDetailsContent'
 
-const TableDetails = () => {
+const TableDetails = ({tableId}:{tableId:string}) => {
 
 
 
   return (
     
     <>
-    <TableDetailHeader/>
-    <TableDetailsContent/>
+    <TableDetailHeader tableId={tableId}/>
+    <TableDetailsContent tableId={tableId} />
     </>
   )
 }

@@ -1,17 +1,63 @@
-import { Plus } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
 import TeamCard from "./TeamCard"
+import { useEffect, useState } from "react"
+import { toast } from "sonner"
+import CreateTeamDialog from "./createTeamDialog"
+import TeamsSkeleton from "./TeamsSkeleton"
 
-const teams = [
-  { id: '1', name: "IT Team", membersCount: 12 },
-  { id: '2', name: "Finance Team", membersCount: 8 },
-  { id: '3', name: "Operations Team", membersCount: 10 },
-  { id: '4', name: "HR Team", membersCount: 7 },
+interface teamProps{
+  
+  id:string,
+  name:string,
+  _count:{
+    users:number
+  },
+  code:string,
+  users:{
+    image:string,
+    name:string,
+    id:string
+  }
 
-]
 
+}
 const TeamsContent = () => {
+
+const[loading,setLoading]=useState(false)
+const[teams,setTeams]=useState<teamProps[]>([])
+useEffect(() => {
+
+  console.log(teams);
+  
+    async function loadTodos() {
+      setLoading(true)
+
+      try {
+        const res = await fetch('http://localhost:5000/api/team',{
+          credentials:'include'
+        })
+
+        const data=await res.json()
+        
+        setTeams(data.teams)
+
+      } catch (error) {
+        toast.error(
+          error instanceof Error ? error.message : "Failed to load todos"
+        )
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    loadTodos()
+  }, [])
+
+  if (loading) {
+  return (
+    <TeamsSkeleton/>
+  )
+}else 
   return (
     <section className="space-y-5">
       <div className="flex items-center justify-between">
@@ -22,14 +68,11 @@ const TeamsContent = () => {
           </p>
         </div>
 
-        <Button>
-          <Plus className="size-4" />
-          Create Team
-        </Button>
+        <CreateTeamDialog  />
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {teams.map((team) => (
+        {teams?.map((team) => (
           <TeamCard
             key={team.id}
             team={team}

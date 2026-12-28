@@ -1,5 +1,4 @@
-import { Pencil, Trash } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import {   UsersRound } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import {
@@ -10,34 +9,43 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import RemoveMember from "./RemoveMember"
+import Link from "next/link"
 
-const members = [
-  {
-    id: 1,
-    name: "Rooney Hasan",
-    email: "rooney@example.com",
-    role: "Admin",
-    status: "Active",
-  },
-  {
-    id: 2,
-    name: "Sara Mohammed",
-    email: "sara@example.com",
-    role: "User",
-    status: "Active",
-  },
-  {
-    id: 3,
-    name: "Omar Khaled",
-    email: "omar@example.com",
-    role: "User",
-    status: "Inactive",
-  },
-]
+interface teamTableProps{
+  members:{
+   id:string,
+   name:string,
+   email:string
+   image:string,
+   banned:boolean,
+   banExpires:Date | null,
+   banReason:string | null,
+   role:string 
+  }[]
+}
+const TeamTable = ({members}:teamTableProps) => {
+  
 
-const TeamTable = () => {
+if (members.length === 0) {
+    return (
+      <div className="flex flex-col items-center justify-center rounded-lg border py-12 text-center">
+        <UsersRound className="mb-3 size-10 text-muted-foreground" />
+
+        <h3 className="font-semibold">No members found</h3>
+
+        <p className="mt-1 text-sm text-muted-foreground">
+          There are no members in this team yet.
+        </p>
+      </div>
+    )
+  }
+
   return (
+
+    
     <>
+    
       {/* Desktop */}
       <div className="hidden rounded-lg border md:block">
         <Table>
@@ -45,7 +53,6 @@ const TeamTable = () => {
             <TableRow>
               <TableHead>Member</TableHead>
               <TableHead>Email</TableHead>
-              <TableHead>Role</TableHead>
               <TableHead>Status</TableHead>
               <TableHead className="text-right">Actions</TableHead>
             </TableRow>
@@ -56,12 +63,12 @@ const TeamTable = () => {
               <TableRow key={member.id}>
                 <TableCell>
                   <div className="flex items-center gap-3">
-                    <Avatar>
-                      <AvatarFallback>
-                        {member.name.split(" ").map((word) => word[0]).join("")}
-                      </AvatarFallback>
-                    </Avatar>
-                    <span className="font-medium">{member.name}</span>
+                    
+                    <span className="font-medium">
+                      <Link href={`/team-and-users/user/${member.id}`}>
+                      {member.name}
+                      </Link>
+                      </span>
                   </div>
                 </TableCell>
 
@@ -69,22 +76,18 @@ const TeamTable = () => {
                   {member.email}
                 </TableCell>
 
-                <TableCell>{member.role}</TableCell>
 
                 <TableCell>
-                  <Badge variant={member.status === "Active" ? "default" : "secondary"}>
-                    {member.status}
+                  <Badge variant={!member.banned  ? "default" : "secondary"}>
+                    {!member.banned ? 'Active' :'Banned'}
                   </Badge>
                 </TableCell>
 
                 <TableCell>
                   <div className="flex justify-end gap-1">
-                    <Button variant="ghost" size="icon">
-                      <Pencil className="size-4" />
-                    </Button>
-                    <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive">
-                      <Trash className="size-4" />
-                    </Button>
+                    
+                                 <RemoveMember userId={member.id}  />
+
                   </div>
                 </TableCell>
               </TableRow>
@@ -110,19 +113,21 @@ const TeamTable = () => {
               </Avatar>
 
               <div className="min-w-0">
-                <p className="truncate text-sm font-medium">{member.name}</p>
-                <p className="text-xs text-muted-foreground">{member.role}</p>
+                <p className="truncate text-sm font-medium">
+                  <Link href={`/team-and-users/user/${member.id}`}>
+                      {member.name}
+                  </Link>
+                </p>
+                <p className="text-xs text-muted-foreground">{member.email}</p>
               </div>
             </div>
 
             <div className="flex shrink-0 items-center gap-2">
-              <Badge variant={member.status === "Active" ? "default" : "secondary"}>
-                {member.status}
+              <Badge variant={!member.banned  ? "default" : "secondary"}>
+                    {!member.banned ? 'Active' :'Banned'}
               </Badge>
 
-               <Button variant={"destructive"}>
-                    <Trash className=" size-4" />
-                  </Button>
+              <RemoveMember userId={member.id}  />
             </div>
           </div>
         ))}

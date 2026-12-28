@@ -2,7 +2,15 @@ import React from 'react'
 import DashboardWelcome from './DashboardWelcome'
 import DashboardCards from './DashboardCards'
 
-const DashboardHeader = ({cards}) => {
+interface dashboardHeaderProps{
+   cards:{
+    tablesCount:number
+    recordsCount:number
+    usersActiveCount:number
+    teamsCount:number
+  }
+}
+const DashboardHeader = ({cards}:dashboardHeaderProps) => {
   return (
     <>
         <DashboardWelcome/>

@@ -15,42 +15,56 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
 
-export default function AlertDeleteDialog({
-  onDelete,
-}: {
+type Props = {
   onDelete: () => Promise<void>
-}) {
+}
+
+export default function AlertDeleteDialog({ onDelete }: Props) {
   const [open, setOpen] = useState(false)
   const [loading, setLoading] = useState(false)
+
+  const handleDelete = async () => {
+    setLoading(true)
+
+    try {
+      await onDelete()
+      setOpen(false)
+    } finally {
+      setLoading(false)
+    }
+  }
 
   return (
     <AlertDialog open={open} onOpenChange={setOpen}>
       <AlertDialogTrigger
-        render={<Button variant="ghost" size="icon" className="size-8 text-destructive" />}
+        render={
+          <Button
+            variant="ghost"
+            size="icon"
+            className="size-8 text-destructive"
+          />
+        }
       >
         <Trash2 className="size-4" />
       </AlertDialogTrigger>
+
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Delete todo?</AlertDialogTitle>
+          <AlertDialogTitle>Delete record?</AlertDialogTitle>
           <AlertDialogDescription>
             This action cannot be undone.
           </AlertDialogDescription>
         </AlertDialogHeader>
+
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel disabled={loading}>
+            Cancel
+          </AlertDialogCancel>
+
           <AlertDialogAction
             variant="destructive"
             disabled={loading}
-            onClick={async () => {
-              setLoading(true)
-              try {
-                await onDelete()
-                setOpen(false)
-              } finally {
-                setLoading(false)
-              }
-            }}
+            onClick={handleDelete}
           >
             {loading ? "Deleting..." : "Delete"}
           </AlertDialogAction>

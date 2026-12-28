@@ -5,13 +5,26 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { useRouter } from "next/navigation"
 
-interface team {
-  id: string
-  name: string
-  membersCount: number
+interface teamProps{
+  
+  id:string,
+  name:string,
+  _count:{
+    users:number
+  },
+  code:string,
+  users:{
+    image:string,
+    name:string,
+    id:string
+  }
+
+
 }
 
-const TeamCard = ({ team }: { team: team }) => {
+
+
+const TeamCard = ({ team }: { team: teamProps }) => {
   const router = useRouter()
 
   return (
@@ -28,7 +41,7 @@ const TeamCard = ({ team }: { team: team }) => {
     <h3 className="truncate font-semibold">{team.name}</h3>
 
     <p className="mt-1 text-sm text-muted-foreground">
-      {team.membersCount} Members
+      {team._count.users} Members
     </p>
 
     <div className="mt-3 flex justify-end">
@@ -54,7 +67,7 @@ const TeamCard = ({ team }: { team: team }) => {
             <h3 className="mt-3 text-lg font-semibold">{team.name}</h3>
 
             <p className="mt-1 text-sm text-muted-foreground">
-              {team.membersCount} Members
+              {team._count.users} Members
             </p>
           </div>
 

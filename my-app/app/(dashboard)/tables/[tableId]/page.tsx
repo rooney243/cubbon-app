@@ -1,9 +1,13 @@
 import TableDetails from '@/components/TableDetails/TableDetails'
 import React from 'react'
 
-const page = () => {
+const page = async({params}:{
+  params: Promise<{ tableId: string }>
+}) => {
+  const {tableId}=await params
+  
   return (
-<TableDetails/>
+<TableDetails tableId={tableId}/>
 )
 }
 

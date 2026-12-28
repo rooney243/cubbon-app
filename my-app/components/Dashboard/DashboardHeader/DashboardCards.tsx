@@ -5,35 +5,43 @@ import {
   ClipboardList,
 } from "lucide-react"
 
+interface DashboardCardsProps {
+  cards:{
+    tablesCount:number
+    recordsCount:number
+    usersActiveCount:number
+    teamsCount:number
+  }
+}
+
+export default function DashboardCards({cards}:DashboardCardsProps) {
 const fakeCards = [
   {
-    title: "Total Records",
-    value: "1,248",
+    title: "Total Tables",
+    value: cards.tablesCount,
     icon: FileText,
   },
   {
-    title: "Total Teams",
-    value: "12",
-    icon: Users,
+    title: "Total Records",
+    value: cards.recordsCount,
+    icon:  ClipboardList,
   },
   {
     title: "Active Users",
-    value: "48",
+    value: cards.usersActiveCount,
     icon: UserRound,
   },
   {
-    title: "My Records",
-    value: "156",
-    icon: ClipboardList,
+    title: "Total Teams",
+    value: cards.teamsCount,
+    icon: Users,
   },
 ]
 
-export default function DashboardCards({cards}) {
-  console.log(cards);
   
   return (
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-      {fakeCards.map(({ title, value, icon: Icon }) => (
+      {fakeCards.map(({ title, value,icon: Icon }) => (
         <div
           key={title}
           className="rounded-xl border bg-card p-4 shadow-sm transition-shadow hover:shadow-md sm:p-5"

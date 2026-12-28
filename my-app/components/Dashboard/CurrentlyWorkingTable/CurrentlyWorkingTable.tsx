@@ -2,7 +2,33 @@ import { Button } from "@/components/ui/button"
 import { ArrowRight, Zap } from "lucide-react"
 import LastWorkingTable from "./LastWorkingTable"
 
-const CurrentlyWorkingTable = ({recentRecords}) => {
+type RecentRecord = {
+  id: string
+  table: {
+    id: string
+    name: string
+  }
+  createdAt: string
+  recordValues: {
+    value: string
+    column: {
+      id: string
+      name: string
+      description: string
+    }
+  }[]
+  team: {
+    id: string
+    code: string
+    name: string
+  } | null
+}
+
+interface CurrentlyWorkingTableProps {
+  recentRecords: RecentRecord[]
+}
+
+const CurrentlyWorkingTable = ({recentRecords}:CurrentlyWorkingTableProps) => {
   return (
     <section className="rounded-xl border bg-card p-4 shadow-sm sm:p-5">
       {/* Section Header */}

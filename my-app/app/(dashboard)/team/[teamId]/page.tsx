@@ -6,11 +6,10 @@ const Page = async ({
   params: Promise<{ teamId: string }>
 }) => {
   const { teamId } = await params
-console.log(teamId);
 
   return (
 
-    <Team  /> 
+    <Team teamId={teamId} /> 
   )
 }
 

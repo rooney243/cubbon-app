@@ -1,79 +1,81 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import {  useRef, useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
 import { Input } from "@/components/ui/input"
+import { toast } from "sonner"
 
-export type Todo = {
-  id: string
-  zone: string
-  feeder: string
-  startPoint:string
-  smid: string
-  enclouser:string
-  trid: string
-  describe: string
-  team?:{
-    name: string
-    id: string
-    code:string
-  }
-}
-
-export type TodoField = Exclude<keyof Todo, "id">
-
-export const todoLabels: Record<TodoField, string> = {
-  zone: "Zone",
-  feeder: "Feeder",
-  trid: "TRID",
-  startPoint: "Start Point",
-  smid: "SM ID",
-  enclouser: "Enclouser",
-  describe: "Describe",
-  team: "Team",
-}
-
-export const todoFields = Object.keys(todoLabels) as TodoField[]
-
-const editSchema = z.object({ value: z.string().trim().min(1, "Required") })
+const editSchema = z.object({
+  value: z.string().trim().min(1, "Required"),
+})
 
 type EditForm = z.infer<typeof editSchema>
 
+type Props = {
+  value: string
+  columnName: string
+  recordId: string
+  columnId: string
+}
+
 export function EditableCell({
   value,
-  field,
-  onSave,
-}: {
-  value: string
-  field: TodoField
-  onSave: (value: string) => Promise<void>
-}) {
+  columnName,
+  recordId,
+  columnId,
+}: Props) {
   const [editing, setEditing] = useState(false)
   const [saving, setSaving] = useState(false)
-  const { register, handleSubmit, reset, setFocus, formState: { errors } } = useForm<EditForm>({
+
+  const cancelledRef = useRef(false)
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    setFocus,
+    formState: { errors },
+  } = useForm<EditForm>({
     resolver: zodResolver(editSchema),
     defaultValues: { value },
   })
 
-  useEffect(() => {
-    reset({ value })
-  }, [value, reset])
 
-  const save = async (data: EditForm) => {
-    if (data.value === value) {
-      setEditing(false)
-      return
-    }
-    setSaving(true)
-    try {
-      await onSave(data.value)
-      setEditing(false)
-    } finally {
-      setSaving(false)
-    }
+const saveValue = async (data: EditForm) => {
+  if (saving) return
+
+  setSaving(true)
+
+  try {
+    const res = await fetch(
+      `http://localhost:5000/api/record/${recordId}/column/${columnId}`,
+      {
+        method: "PUT",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          value: data.value,
+        }),
+      }
+    )
+
+    if (!res.ok) throw new Error()
+
+    reset({ value: data.value })
+    setEditing(false)
+
+    toast.success("Value updated")
+  } catch {
+    toast.error("Failed to update value")
+  } finally {
+    setSaving(false)
   }
+}
+
 
   if (!editing) {
     return (
@@ -81,35 +83,51 @@ export function EditableCell({
         type="button"
         className="min-h-8 w-full min-w-24 text-left hover:text-foreground"
         onClick={() => {
+          cancelledRef.current = false
+          reset({ value: value })
           setEditing(true)
-          window.requestAnimationFrame(() => setFocus("value"))
+
+          requestAnimationFrame(() => setFocus("value"))
         }}
       >
-        {value || <span className="text-muted-foreground">—</span>}
+        {value || (
+          <span className="text-muted-foreground">—</span>
+        )}
       </button>
     )
   }
 
   return (
-    <form onSubmit={handleSubmit(save)} className="min-w-32">
+    <form
+      onSubmit={handleSubmit(saveValue)}
+      className="min-w-32"
+    >
       <Input
         {...register("value")}
-        aria-label={todoLabels[field]}
+        aria-label={columnName}
         aria-invalid={!!errors.value}
         disabled={saving}
         className="h-8"
-        onBlur={handleSubmit(save)}
+        onBlur={() => {
+          if (!cancelledRef.current) {
+            void handleSubmit(saveValue)()
+          }
+        }}
         onKeyDown={(event) => {
           if (event.key === "Escape") {
+            event.preventDefault()
+            cancelledRef.current = true
             reset({ value })
             setEditing(false)
           }
-          if (event.key === "Enter") {
-            event.preventDefault()
-            void handleSubmit(save)()
-          }
         }}
       />
+
+      {errors.value && (
+        <p className="mt-1 text-xs text-destructive">
+          {errors.value.message}
+        </p>
+      )}
     </form>
   )
 }

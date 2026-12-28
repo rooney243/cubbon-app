@@ -10,22 +10,50 @@ import {
 } from "@/components/ui/popover"
 import { Suspense } from "react"
 import RecordFilter from "./RecordFilter"
+import { useRouter, useSearchParams } from "next/navigation"
+
+
+interface TeamProps {
+  id: string
+  name: string
+  code: string
+}
+
+
+export default function UsersToolbar({
+  teams
+}: {
+  teams:TeamProps[]
+}) {
+  const router = useRouter()
+  const searchParams = useSearchParams()
+
+  const search = searchParams.get('name') ?? ''
+
+
+  const handleSearch = (value: string) => {
+    const params = new URLSearchParams(searchParams.toString())
+
+    if (value.trim()) {
+      params.set('name', value.trim())
+    } else {
+      params.delete('name')
+    }
+
+    params.set('page', '1')
+
+    router.replace(`?${params.toString()}`)
+  }
 
 const teamItems = [
   { label: "All Teams", value: "all" },
-  { label: "Team Alpha", value: "team-alpha" },
-  { label: "Team Beta", value: "team-beta" },
-  { label: "Team Gamma", value: "team-gamma" },
-  { label: "Team Delta", value: "team-delta" },
+  ...teams?.map((team) => ({
+    label: team.name,
+    value: team.code,
+  })),
 ]
 
-export default function UsersToolbar({
-  search,
-  onSearch,
-}: {
-  search: string
-  onSearch: (value: string) => void
-}) {
+
   return (
     <div className="flex items-center justify-between gap-2">
       <div className="flex min-w-0 flex-1 items-center gap-2">
@@ -33,7 +61,7 @@ export default function UsersToolbar({
           <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             value={search}
-            onChange={(e) => onSearch(e.target.value)}
+            onChange={(e) => handleSearch(e.target.value)}
             placeholder="Search users..."
             className="pl-9"
           />
