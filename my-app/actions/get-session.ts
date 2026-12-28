@@ -4,7 +4,7 @@ import { cookies } from "next/headers"
 export async function getSession() {
   try {
     const cookieStore = await cookies()
-
+console.log("COOKIE NAMES:", cookieStore.getAll().map(c => c.name))
     const cookieHeader = cookieStore
       .getAll()
       .map(({ name, value }) => `${name}=${value}`)
@@ -13,7 +13,8 @@ export async function getSession() {
     console.log("SESSION COOKIES:", cookieStore.getAll().map(c => c.name))
 
     const res = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL}/api/auth/get-session`,
+      // `${process.env.NEXT_PUBLIC_API_URL}/api/auth/get-session`,
+"https://cubbon-app.onrender.com/api/auth/get-session",
       {
         headers: {
           Cookie: cookieHeader,

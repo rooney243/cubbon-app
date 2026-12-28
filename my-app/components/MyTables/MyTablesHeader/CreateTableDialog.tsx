@@ -46,7 +46,7 @@ const CreateTableDialog = () => {
 
   const onSubmit = async (values: CreateTableValues) => {
     try {
-      const response = await fetch("${process.env.NEXT_PUBLIC_API_URL}/api/table", {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/table`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

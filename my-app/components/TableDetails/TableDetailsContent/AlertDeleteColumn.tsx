@@ -26,7 +26,7 @@ const{tableId}=useParams()
       try {
         setLoading(true)
         const res = await fetch(
-          `http://localhost:3000/api/column/${columnId}/table/${tableId}`,
+          `${process.env.NEXT_PUBLIC_API_URL}/api/column/${columnId}/table/${tableId}`,
           {
             method: "DELETE",
             credentials: "include",

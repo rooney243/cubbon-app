@@ -6,8 +6,8 @@ import { cookies } from 'next/headers';
 const Dashboard = async() => {
   const cookieStore = await cookies();
   const cookieHeader = cookieStore.toString();
-  
-const response = await fetch("${process.env.NEXT_PUBLIC_API_URL}/api/dashboard", {
+  console.log("API URL:", process.env.NEXT_PUBLIC_API_URL)
+const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/dashboard`, {
   method: "GET",
   headers: {
     Cookie: cookieHeader,
