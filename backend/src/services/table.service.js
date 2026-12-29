@@ -195,3 +195,39 @@ export const getTablesCount=async()=>{
 return await prisma.table.count();
 
 }
+
+
+
+
+export const assignTableToTeam=async(teamId,newTableId)=>{
+
+await prisma.team.update({
+    where: { id: teamId },
+    data: {
+        tableId: newTableId
+    }
+})
+
+}
+
+export const getTableAssignmentDataService = async () => {
+    const [tables, teams] = await Promise.all([
+        prisma.table.findMany({
+            where: {
+                isActive: true,
+            }
+        }),
+        prisma.team.findMany({
+            where: {
+                users: {
+                    some: {}
+                }
+            },
+            include:{
+                table:true,
+            }
+        })
+    ])
+
+    return { tables, teams }
+}

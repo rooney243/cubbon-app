@@ -22,4 +22,5 @@ router.put('/:teamId/members/:userId', requireAuth, requireRole('admin'), requir
 
 router.delete('/members/:userId', requireAuth, requireRole('admin'),validate({params:deleteUserTeamParamsSchema}), removeUserFromTeamController)
 
+
 export default router

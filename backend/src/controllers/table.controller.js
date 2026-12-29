@@ -1,4 +1,4 @@
-import {  addTable, deleteTableById, getMyTable, getTableById, getTables, updateTableById } from "../services/table.service.js"
+import {  addTable, assignTableToTeam, deleteTableById, getMyTable, getTableAssignmentDataService, getTableById, getTables, updateTableById } from "../services/table.service.js"
 import { getTeam } from "../services/team.service.js"
 
 export const getTablesController=async(req,res)=>{
@@ -117,4 +117,56 @@ export const getMyTableController=async(req,res)=>{
 
 }
 
+}
+
+
+export const assignTableToTeamController=async(req,res)=>{
+const{teamId,tableId}=req.params
+try{
+
+const update=await assignTableToTeam(teamId,tableId)
+
+        return res.status(200).json({
+            message: 'Team assigned to table successfully',
+            data: updatedTeam
+        })
+
+
+}catch(err)
+{
+
+       if (err.code === 'P2025') {
+        return res.status(404).json({
+            message: 'Team not found'
+        })
+    }
+
+    if (err.code === 'P2003') {
+        return res.status(404).json({
+            message: 'Table not found'
+        })
+    }
+
+            return res.status(500).json({message:"Internal Server Error"})
+
+}
+
+
+}
+
+export const getTableAssignmentDataController=async(req,res)=>{
+    try{
+
+        const data=await getTableAssignmentDataService()
+
+      return res.status(200).json({
+            message: 'Table assignment data fetched successfully',
+            data
+        })
+
+    }catch(err)
+    {
+                    return res.status(500).json({message:"Internal Server Error"})
+
+    }
 }

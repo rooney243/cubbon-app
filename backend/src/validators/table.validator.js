@@ -29,3 +29,10 @@ export const getTableParamsSchema = z.strictObject({
 export const deleteTableParamsSchema = z.strictObject({
     tableId :z.string().trim().min(1)
 });
+
+
+export const assignTableToTeamParamsSchema=z.strictObject({
+        tableId :z.string().trim().min(1),
+    teamId :z.string().trim().min(1)
+   
+})
