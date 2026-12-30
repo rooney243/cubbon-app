@@ -9,6 +9,7 @@ import { validate } from "../middlewares/validate.js"
 const router=express.Router()
 
 
+router.get('/assignment-data',requireAuth,requireRole('admin'),getTableAssignmentDataController)
 
 router.get('/',requireAuth,requireRole('admin'),getTablesController)
 
@@ -22,7 +23,6 @@ router.delete('/:tableId',requireAuth,requireRole('admin'),validate({params:dele
 
 router.put('/:tableId',requireAuth,requireRole('admin'),requireJson,validate({params:updateTableParamsSchema , body:updateTableBodySchema}),updateTableController)
 
-router.get('/assignment-data',requireAuth,requireRole('admin'),getTableAssignmentDataController)
 
 router.patch('/:tableId/team/:teamId',requireAuth,requireRole('admin'),  validate({ params: assignTableToTeamParamsSchema }),
   assignTableToTeamController)
