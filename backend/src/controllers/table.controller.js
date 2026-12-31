@@ -1,4 +1,4 @@
-import {  addTable, assignTableToTeam, assignTeamsToTable, deleteTableById, getMyTable, getTableAssignmentDataService, getTableById, getTables, updateTableById } from "../services/table.service.js"
+import {  addTable,  assignTeamsToTable, deleteTableById, getMyTable, getTableAssignmentDataService, getTableById, getTables, updateTableById } from "../services/table.service.js"
 import { getTeam } from "../services/team.service.js"
 
 export const getTablesController=async(req,res)=>{
