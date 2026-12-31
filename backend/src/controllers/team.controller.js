@@ -1,3 +1,4 @@
+import { getActiveTables } from "../services/table.service.js"
 import { addTeam, addUserToTeam, deleteTeam, getAllTeams, getTeam, getTeamById, removeUserFromTeam, updateTeam } from "../services/team.service.js"
 
 export const getAllTeamsController=async(req,res)=>{
@@ -135,12 +136,17 @@ export const getTeamByIdController=async(req,res)=>{
     const {teamId}=req.params
     try{
         const team=await getTeamById(teamId)
-  
-        return res.status(200).json({message:"get Team Successfully",team})
+        const tables=await getActiveTables()
+        return res.status(200).json({message:"get Team Successfully",team:{...team,tables}})
 
     }
     catch(error)
     {
+         if (error.code === "P2025") {
+      return res.status(404).json({
+        message: "Team not found",
+      })
+    }
                 return res.status(500).json({message:"Internal Server Error"})
 
     }

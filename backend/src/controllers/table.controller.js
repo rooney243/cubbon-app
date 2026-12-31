@@ -13,6 +13,16 @@ res.status(500).json({message:"Internal Server Error"})
 }
 }
 
+export const getActiveTablesController=async(req,res)=>{
+    try{
+
+        const tables=await getActiveTables()
+    }catch(err)
+    {
+res.status(500).json({message:"Internal Server Error"})
+    }
+}
+
 export const getTableByIdController=async(req,res)=>{
 
         const tableId=req.params.tableId

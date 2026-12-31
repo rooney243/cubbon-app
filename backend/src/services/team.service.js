@@ -27,6 +27,13 @@ export const getTeamById=async(teamId)=>{
                     role:true,
                     email:true,
                 }
+            },
+            table:{
+                select:{
+                    id:true,
+                    name:true,
+                    
+                }
             }
         }
     })

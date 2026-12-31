@@ -232,3 +232,18 @@ export const getTableAssignmentDataService = async () => {
 
     return { tables, teams }
 }
+
+export const getActiveTables=async()=>{
+
+return prisma.table.findMany({
+    where:{
+        isActive:true
+    },
+    select:{
+        id:true,
+        name:true,
+        
+    }
+})
+
+}
