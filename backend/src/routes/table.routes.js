@@ -2,7 +2,7 @@ import express from "express"
 import { requireAuth } from "../middlewares/requireAuth.js"
 import { requireRole } from "../middlewares/requireRole.js"
 import { addTableController,  assignTeamsToTableController, deleteTableByIdController, getMyTableController, getTableAssignmentDataController, getTableByIdController, getTablesController, updateTableController } from "../controllers/table.controller.js"
-import {  createTableBodySchema, deleteTableParamsSchema, getTableParamsSchema, updateTableBodySchema, updateTableParamsSchema } from "../validators/table.validator.js"
+import {  assignTeamsSchema, createTableBodySchema, deleteTableParamsSchema, getTableParamsSchema, tableIdSchema, updateTableBodySchema, updateTableParamsSchema } from "../validators/table.validator.js"
 import { requireJson } from "../middlewares/requireJson.js"
 import { validate } from "../middlewares/validate.js"
 
