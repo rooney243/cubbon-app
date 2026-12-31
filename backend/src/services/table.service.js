@@ -198,16 +198,17 @@ return await prisma.table.count();
 
 
 
-
-export const assignTableToTeam=async(teamId,newTableId)=>{
-
-await prisma.team.update({
-    where: { id: teamId },
+export const assignTeamsToTable = async (teamIds, newTableId) => {
+  return await prisma.team.updateMany({
+    where: {
+      id: {
+        in: teamIds
+      }
+    },
     data: {
-        tableId: newTableId
+      tableId: newTableId
     }
-})
-
+  })
 }
 
 export const getTableAssignmentDataService = async () => {

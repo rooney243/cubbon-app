@@ -31,8 +31,12 @@ export const deleteTableParamsSchema = z.strictObject({
 });
 
 
-export const assignTableToTeamParamsSchema=z.strictObject({
-        tableId :z.string().trim().min(1),
-    teamId :z.string().trim().min(1)
-   
+export const tableIdSchema = z.strictObject({
+  tableId: z.string().trim().min(1)
+})
+
+export const assignTeamsSchema = z.strictObject({
+  teamIds: z.array(
+    z.string().trim().min(1)
+  ).min(1)
 })

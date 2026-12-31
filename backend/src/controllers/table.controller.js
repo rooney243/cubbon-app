@@ -1,4 +1,4 @@
-import {  addTable, assignTableToTeam, deleteTableById, getMyTable, getTableAssignmentDataService, getTableById, getTables, updateTableById } from "../services/table.service.js"
+import {  addTable, assignTableToTeam, assignTeamsToTable, deleteTableById, getMyTable, getTableAssignmentDataService, getTableById, getTables, updateTableById } from "../services/table.service.js"
 import { getTeam } from "../services/team.service.js"
 
 export const getTablesController=async(req,res)=>{
@@ -119,40 +119,37 @@ export const getMyTableController=async(req,res)=>{
 
 }
 
+export const assignTeamsToTableController = async (req, res) => {
+  const { tableId } = req.params
+  const { teamIds } = req.body
 
-export const assignTableToTeamController=async(req,res)=>{
-const{teamId,tableId}=req.params
-try{
+  try {
+    const updatedTeams = await assignTeamsToTable(teamIds, tableId)
 
-const update=await assignTableToTeam(teamId,tableId)
+    return res.status(200).json({
+      message: "Teams assigned to table successfully",
+      data: updatedTeams
+    })
 
-        return res.status(200).json({
-            message: 'Team assigned to table successfully',
-            data: updatedTeam
-        })
-
-
-}catch(err)
-{
-
-       if (err.code === 'P2025') {
-        return res.status(404).json({
-            message: 'Team not found'
-        })
+  } catch (err) {
+    if (err.code === "P2025") {
+      return res.status(404).json({
+        message: "Team or table not found"
+      })
     }
 
-    if (err.code === 'P2003') {
-        return res.status(404).json({
-            message: 'Table not found'
-        })
+    if (err.code === "P2003") {
+      return res.status(404).json({
+        message: "Invalid team or table reference"
+      })
     }
 
-            return res.status(500).json({message:"Internal Server Error"})
-
+    return res.status(500).json({
+      message: "Internal Server Error"
+    })
+  }
 }
 
-
-}
 
 export const getTableAssignmentDataController=async(req,res)=>{
     try{
