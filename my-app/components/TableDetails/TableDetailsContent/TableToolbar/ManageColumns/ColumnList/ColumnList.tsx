@@ -1,12 +1,11 @@
 "use client"
 
-import { GripVertical, Pencil, Trash2 } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { GripVertical } from "lucide-react"
 import { Switch } from "@/components/ui/switch"
 
 import { cn } from "cn"
-import { EditColumnDialog } from "./EditColumnDialog"
-import AlertDeleteColumnDialog from "./AlertDeleteColumn"
+import { EditColumnDialog } from "./EditColumnDialog/EditColumnDialog"
+import AlertDeleteColumnDialog from "./EditColumnDialog/AlertDeleteColumn"
 
 export type Column = {
   id: string

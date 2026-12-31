@@ -9,7 +9,7 @@ import { Plus } from 'lucide-react'
 import { Label } from '@/components/ui/label'
 import { Checkbox } from '@/components/ui/checkbox'
 import ColumnTypeSelect from './ColumnTypeSelect'
-import { Column } from './ColumnList'
+import { Column } from '../ColumnList'
 
 type ColumnType = "TEXT" | "NUMBER" | "DATE" | "SELECT" | "BOOLEAN"
 

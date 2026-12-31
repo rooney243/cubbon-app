@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/popover"
 import RecordFilter from "./RecordFilter"
 import { Suspense } from "react"
-import ManageColumns from "./ManageColumns"
+import ManageColumns from "./ManageColumns/ManageColumns"
 
 
 type Column = {

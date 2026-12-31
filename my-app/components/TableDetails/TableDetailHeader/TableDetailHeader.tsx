@@ -1,4 +1,4 @@
-import CreateRecordDialog from '../../Dashboard/CreateRecordDialog'
+import CreateRecordDialog from './CreateRecordDialog'
 
 const TableDetailHeader = ({tableId}:{tableId:string}) => {
   return (

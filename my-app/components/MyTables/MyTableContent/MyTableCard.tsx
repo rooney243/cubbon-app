@@ -1,14 +1,14 @@
-'use client'
+"use client"
 
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import {
   Table2,
   ArrowRight,
-
   Clock,
 } from "lucide-react"
 import { useRouter } from "next/navigation"
+
 import DeleteDialog from "@/components/Tools/DeleteDialog"
 import EditTableDialog from "./EditTableDialog"
 
@@ -18,10 +18,8 @@ interface MyTableCardProps {
   records: number
   description: string
   lastUpdated: string
-  status: "Active" | "Completed" | "Archived"
+  isActive: boolean
 }
-
-
 
 const MyTableCard = ({
   id,
@@ -29,14 +27,8 @@ const MyTableCard = ({
   records,
   description,
   lastUpdated,
-  status,
+  isActive,
 }: MyTableCardProps) => {
-  const statusStyles = {
-    Active: "bg-emerald-100 text-emerald-700 border-emerald-200",
-    Completed: "bg-indigo-100 text-indigo-700 border-indigo-200",
-    Archived: "bg-violet-100 text-violet-700 border-violet-200",
-  }
-
   const router = useRouter()
 
   return (
@@ -63,10 +55,13 @@ const MyTableCard = ({
 
         <Badge
           variant="outline"
-          className={`w-fit ${statusStyles[status]}`}
-        >
+        className={
+  isActive
+    ? "w-fit border-green-300 bg-green-100 text-green-800"
+    : "w-fit border-slate-400 bg-slate-200 text-gray-800"
+} >
           <span className="mr-1 size-1.5 rounded-full bg-current" />
-          {status}
+          {isActive ? "Active" : "Inactive"}
         </Badge>
       </div>
 
@@ -80,11 +75,16 @@ const MyTableCard = ({
         </Button>
 
         <div className="grid grid-cols-2 gap-2">
-          
-         <EditTableDialog id={id} initialValues={{name,description}} />
-          
-          
-          <DeleteDialog id={id}  />
+          <EditTableDialog
+            id={id}
+            initialValues={{
+              name,
+              description,
+              isActive,
+            }}
+          />
+
+          <DeleteDialog id={id} />
         </div>
       </div>
     </div>

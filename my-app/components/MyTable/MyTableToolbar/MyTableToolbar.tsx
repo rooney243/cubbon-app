@@ -9,7 +9,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
-import RecordFilter from "@/components/TableDetails/TableDetailsContent/RecordFilter"
+import RecordFilter from "@/components/TableDetails/TableDetailsContent/TableToolbar/RecordFilter"
 
 const zoneItems = [
   { label: "All Zones", value: "all" },

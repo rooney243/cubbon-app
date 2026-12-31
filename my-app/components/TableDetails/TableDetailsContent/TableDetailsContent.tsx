@@ -38,9 +38,9 @@ type TableData = {
   records: TableRecord[]
 }
 
-import TableToolbar from "./TableToolbar"
+import TableToolbar from "./TableToolbar/TableToolbar"
 import TablePagination from "./TablePagination"
-import TableDetails from "./TableDetails"
+import TableDetails from "./TableDetails/TableDetails"
 
 export default function TableDetailsContent({tableId}:{tableId:string}) {
   const [tableData, setTableData] = useState<TableData | null>(null)

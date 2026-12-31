@@ -12,7 +12,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { Pencil } from "lucide-react"
 import FormEmbeddedColumnEdit from "./FormEmbeddedColumnEdit"
-import { Column } from "./ColumnList"
+import { Column } from "../ColumnList"
 
 type EditColumnDialogProps = {
   onSuccess?: () => void

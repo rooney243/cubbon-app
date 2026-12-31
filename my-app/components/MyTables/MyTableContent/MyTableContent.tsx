@@ -48,7 +48,7 @@ console.log(tables);
           records={table._count?.records ?? 0}
           description={table.description}
           lastUpdated={new Date(table.updatedAt).toLocaleDateString("en-GB")}
-          status={table.isActive ? "Active" : "Archived"}
+          isActive={table.isActive }
 
         />
       ))}

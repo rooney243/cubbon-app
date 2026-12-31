@@ -4,8 +4,8 @@ import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { useRouter, useSearchParams } from 'next/navigation'
 
-import UsersToolbar from './UsersToolbar'
-import UsersTable from './UsersTable'
+import UsersToolbar from './UsersToolbar/UsersToolbar'
+import UsersTable from './UsersTable/UsersTable'
 import UsersPagination from './UsersPagination'
 
 interface PaginationProps {
