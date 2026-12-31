@@ -181,3 +181,24 @@ export const checkRecord=async(teamId,recordId)=>{
 export const getTeamCount=async()=>{
     return await prisma.team.count()
 }
+
+
+
+export const updateTeamTable = async (teamId, tableId) => {
+  return await prisma.team.update({
+    where: { id: teamId },
+    data: {
+      tableId,
+    },
+    select: {
+      id: true,
+      tableId: true,
+      table: {
+        select: {
+          id: true,
+          name: true,
+        },
+      },
+    },
+  })
+}

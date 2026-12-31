@@ -39,3 +39,7 @@ export const updateUserTeamParamsSchema=z.strictObject({
 export const deleteUserTeamParamsSchema=z.strictObject({
         userId:z.string().trim().min(1),
 })
+
+export const updateTeamTableBodySchema = z.strictObject({
+  tableId: z.string().trim().min(1).nullable(),
+})
